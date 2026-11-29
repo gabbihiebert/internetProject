@@ -85,12 +85,25 @@ Stop all the routers (Ctrl+C in each), then restart all four with a different co
 * `topology_lower.json`: messages take the lower path through Router C
 * `topology_loop.json`: messages loop between Routers A and B until the hop limit runs out, so the host times out and the router logs say "Hop limit exceeded"
 
+### Other Information 
+
+Packet format:
+    src|dst|hop_limit|msg_type|msg_id|payload
+
+Fields Meaning:
+    src: Source address of the packet
+    dst: Destination address of the packet
+    hop_limit: Maximum number of hops the packet can traverse
+    msg_type: Type of the message (e.g., request, response, error)
+    msg_id: Unique identifier for the message
+    payload: Data carried by the packet
+
 ## Tests
     python test_packet.py
     python test_forwarding.py
     python test_reliable.py
 
-## Experiment
+## Experiments
     python experiment_reliable.py
 
 ## Known Issues

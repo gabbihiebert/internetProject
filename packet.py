@@ -11,6 +11,17 @@ can serialize and parse
 Packet format:
     src|dst|hop_limit|msg_type|msg_id|payload
 
+Fields Meaning:
+    src: Source address of the packet
+    dst: Destination address of the packet
+    hop_limit: Maximum number of hops the packet can traverse
+    msg_type: Type of the message (e.g., request, response, error)
+    msg_id: Unique identifier for the message
+    payload: Data carried by the packet
+
+Constraints:
+    MAX_PACKET_SIZE: Maximum allowed size of a packet in bytes
+    MAX_HOP_LIMIT: Maximum allowed hop limit for a packet
 
 """
 
