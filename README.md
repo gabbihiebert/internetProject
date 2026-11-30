@@ -78,6 +78,30 @@ Stop H2 with Ctrl+C. Keep the routers running. Start the receiver first, then th
 
 When it finishes, the sender's last log line should say `success=True acked=10/10 retx=0`.
 
+### Reliable transfer states
+
+Sender (`ReliableSender` in reliable.py):
+- SENDING: I sent message N and I am waiting for its ACK.
+- If the ACK comes, I move to message N+1. If it times out, I send message N again.
+- DONE: every message was ACKed.
+- FAILED: I resent one message too many times (the retry limit), so I stop.
+
+Receiver (`ReliableReceiver` in reliable.py):
+- WAITING: I am listening for the next message number I expect.
+- DELIVERING: I keep each new message once, in order, and ACK it.
+  A repeat is not kept again, but I ACK it again in case my first ACK was lost.
+- LINGERING: I got the last message, but I keep listening for a few seconds in case
+  my last ACK was lost and the sender sends the last message again.
+- STOPPED: the linger time ran out (or nothing ever arrived for idle_timeout seconds).
+
+Best-effort baseline (`BestEffortSender` / `BestEffortReceiver`):
+- The sender sends each message once and never waits. The receiver listens for a
+  fixed observe time, then stops. Nothing is resent, so a lost message stays lost.
+
+Run best-effort:
+    python host.py --config topology.json --name H2 --mode best-effort-recv --count 20
+    python host.py --config topology.json --name H1 --mode best-effort --dst 10.0.0.2 --count 20
+
 ### Other demos
 
 Stop all the routers (Ctrl+C in each), then restart all four with a different config file. For example, `python router.py --config topology_lower.json --name A`.
