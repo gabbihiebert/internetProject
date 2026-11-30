@@ -5,6 +5,8 @@ import time
 
 import packet as P
 from netnode import NetworkAdapter, open_node
+from logfields import fmt
+from correlation import RequestTable
 
 
 MSG_PROBE = "PROBE"
@@ -12,74 +14,64 @@ MSG_ECHO  = "ECHO"
 
 
 def echo_responder(node):
-    # Return a handler that answers PROBE packets with an ECHO carrying same msg_id/payload.
+    # Return a handler that answers PROBE packets with ECHO carrying same msg_id/payload.
     def handle(src_name, pkt):
-        # Log the inbound packet; if it is a PROBE for us, send back an ECHO.
-        node.log.info(f"RECV from={src_name} src={pkt.src} dst={pkt.dst} "
-                      f"type={pkt.msg_type} msg_id={pkt.msg_id} hop={pkt.hop_limit}")
-
         if pkt.dst != node.vaddr:
-            node.log.warning(f"DROP wrong-dest dst={pkt.dst}")
+            node.log.warning(fmt("DROP", msg_id=pkt.msg_id, msg_type=pkt.msg_type,
+                                 src=pkt.src, dst=pkt.dst, next_hop="-",
+                                 hop=pkt.hop_limit, extra="reason=wrong_dest"))
             return
 
         if pkt.msg_type == MSG_PROBE:
             reply = P.Packet(node.vaddr, pkt.src, 16, MSG_ECHO, pkt.msg_id, pkt.payload)
             nh = node.cfg.forwarding_table(node.name).get(pkt.src)
-
             if nh is None:
-                node.log.warning(f"NO ROUTE back to {pkt.src}")
+                node.log.warning(fmt("DROP", msg_id=pkt.msg_id, msg_type=MSG_ECHO,
+                                     src=node.vaddr, dst=pkt.src, next_hop="-",
+                                     hop=reply.hop_limit, extra="reason=no_return_route"))
                 return
-
             node.send_packet(nh, reply, msg_id=pkt.msg_id)
-
     return handle
 
 
 def run_probes(node, dst_vaddr: str, count: int, interval: float, timeout: float):
-    # I send my numbered messages with my ReliableSender, using the network adapter.
-    pending = {}
-    start = time.time()
-    msg_id_base = int(start) % 1_000_000_000
+    # Send `count` probes, match each ECHO by msg_id/src/type, report finite timeouts.
+    table = RequestTable()
+    msg_id_base = int(time.time()) % 1_000_000_000
+    nh = node.cfg.forwarding_table(node.name).get(dst_vaddr)
+    if nh is None:
+        node.log.warning(fmt("DROP", msg_type=MSG_PROBE, src=node.vaddr,
+                             dst=dst_vaddr, extra="reason=no_route"))
+        return
 
     for i in range(count):
         msg_id = msg_id_base + i
-        payload = f"probe-{i}".encode()
-        pending[msg_id] = {"sent": time.monotonic(), "done": False, "rtt": None}
-
-        pkt = P.Packet(node.vaddr, dst_vaddr, 16, MSG_PROBE, msg_id, payload)
-        nh = node.cfg.forwarding_table(node.name).get(dst_vaddr)
-
-        if nh is None:
-            node.log.warning(f"NO ROUTE to {dst_vaddr}")
-            return
-
+        req = table.register(msg_id, dst_vaddr, MSG_ECHO, timeout)
+        pkt = P.Packet(node.vaddr, dst_vaddr, 16, MSG_PROBE, msg_id, f"probe-{i}".encode())
         node.send_packet(nh, pkt, msg_id=msg_id)
 
-        deadline = time.monotonic() + timeout
-
-        while time.monotonic() < deadline:
-            got = node.recv_packet(timeout=min(0.05, deadline - time.monotonic()))
-
+        while not req.done and not req.expired(time.monotonic()):
+            got = node.recv_packet(timeout=min(0.05, max(0.0, req.deadline - time.monotonic())))
             if got is None:
                 continue
-
             _, rpkt = got
+            hit = table.accept(rpkt)
+            if hit is not None:
+                node.log.info(fmt("ECHO_MATCH", msg_id=hit.msg_id, msg_type=MSG_ECHO,
+                                  src=rpkt.src, dst=rpkt.dst, next_hop="-",
+                                  hop=rpkt.hop_limit,
+                                  extra=f"rtt_ms={hit.rtt_ms:.1f}"))
 
-            if (rpkt.msg_type == MSG_ECHO and rpkt.msg_id in pending
-                    and rpkt.src == dst_vaddr and not pending[rpkt.msg_id]["done"]):
-                pending[rpkt.msg_id]["done"] = True
-                pending[rpkt.msg_id]["rtt"] = (time.monotonic() - pending[rpkt.msg_id]["sent"]) * 1000
-                node.log.info(f"ECHO-MATCH msg_id={rpkt.msg_id} rtt_ms={pending[rpkt.msg_id]['rtt']:.1f}")
-                break
-
-        if not pending[msg_id]["done"]:
-            node.log.info(f"TIMEOUT msg_id={msg_id} dst={dst_vaddr}")
+        for r in table.expired():
+            node.log.info(fmt("TIMEOUT", msg_id=r.msg_id, msg_type=MSG_PROBE,
+                              src=node.vaddr, dst=r.dst, next_hop=nh, hop="-",
+                              extra="reason=no_echo"))
 
         time.sleep(interval)
 
-    received = sum(1 for p in pending.values() if p["done"])
-    node.log.info(f"SUMMARY sent={count} received={received} "
-                  f"lost={count - received} success_rate={received / count:.3f}")
+    done = sum(1 for r in table._by_id.values() if r.done)
+    node.log.info(fmt("SUMMARY", msg_type=MSG_PROBE, src=node.vaddr, dst=dst_vaddr,
+                      extra=f"sent={count} received={done} lost={count-done}"))
 
 
 def run_reliable(node, dst_vaddr: str, count: int, min_gap: float, ack_timeout: float):
@@ -144,6 +136,9 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--mode", choices=["echo", "probe", "reliable", "reliable-recv", "best-effort", "best-effort-recv"], required=True)
+    ap.add_argument("--mode", choices=["echo", "probe", "reliable", "reliable-recv"], required=True)
+    ap.add_argument("--drop-once", action="append", default=[], help="TYPE:ID | TYPE:* | TYPE:last (repeatable)")
+    ap.add_argument("--port", type=int, default=None, help="Override UDP port (e.g., 0 for random)")
     ap.add_argument("--dst", help="destination virtual address (probe/reliable)")
     ap.add_argument("--count", type=int, default=5)
     ap.add_argument("--interval", type=float, default=1.0)
@@ -154,7 +149,7 @@ def main():
     ap.add_argument("--drop-once", nargs="*", default=[])
     args = ap.parse_args()
 
-    node = open_node(args.config, args.name, seed=args.seed)
+    node = open_node(args.config, args.name, seed=args.seed, drop_once=args.drop_once, port=args.port)
 
     for item in args.drop_once:
         kind, number = item.split(":")
@@ -180,6 +175,15 @@ def main():
 
     elif args.mode == "reliable":
         run_reliable(node, args.dst, args.count, args.min_gap, args.ack_timeout)
+    elif args.mode == "reliable-recv":
+        from reliable import ReliableReceiver
+        from netnode import NetworkAdapter
+        net = NetworkAdapter(node)          # receive-only; no dst needed
+        rcv = ReliableReceiver(net, linger=2.0, idle_timeout=30.0)
+        rcv.run()
+        node.log.info(fmt("RELIABLE_RECV", src=node.vaddr,
+                          extra=f"delivered={len(rcv.delivered)} "
+                                f"dup={rcv.duplicates} complete={rcv.complete}"))
 
     elif args.mode == "reliable-recv":
         run_reliable_receiver(node)
