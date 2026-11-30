@@ -44,6 +44,7 @@ class NetNode:
 
         self._delayed = []
         self._seq = 0
+        self.drop_once = set()
 
         self.log = logging.getLogger(name)
         self.log.setLevel(logging.INFO)
@@ -69,6 +70,13 @@ class NetNode:
         if len(raw) > MAX_WIRE:
             self.log.error(f"REFUSE oversized send len={len(raw)} > {MAX_WIRE}")
             return False
+
+        key = (pkt.msg_type, pkt.msg_id)
+        if key in self.drop_once:
+            self.drop_once.remove(key)
+            self.log.info(f"DROP forced once link={self.name}->{neighbor} "
+                          f"msg_id={pkt.msg_id} type={pkt.msg_type}")
+            return True
 
         cond = self.cfg.link_condition(self.name, neighbor)
 

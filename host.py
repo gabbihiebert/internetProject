@@ -74,12 +74,13 @@ def run_probes(node, dst_vaddr: str, count: int, interval: float, timeout: float
                       extra=f"sent={count} received={done} lost={count-done}"))
 
 
-def run_reliable(node, dst_vaddr: str, count: int):
+def run_reliable(node, dst_vaddr: str, count: int, min_gap: float, ack_timeout: float):
     # Send `count` numbered messages via Gabbi's ReliableSender using our adapter.
     from reliable import ReliableSender
 
     network = NetworkAdapter(node, dst_vaddr)
-    sender = ReliableSender(network, timeout=0.5, max_retries=5)
+    # min_gap is my speed limit, so both of my senders can use the same one
+    sender = ReliableSender(network, timeout=ack_timeout, max_retries=5, min_gap=min_gap)
     messages = [f"msg-{i}".encode() for i in range(count)]
     run_id = int(time.time()) % (2**32)
 
@@ -90,6 +91,7 @@ def run_reliable(node, dst_vaddr: str, count: int):
                   f"retx={result.retransmissions} elapsed={result.elapsed:.2f}s "
                   f"reason={result.reason}")
 
+
 def run_reliable_receiver(node):
     # I wait for numbered messages and keep each one once, in order
     from reliable import ReliableReceiver
@@ -99,12 +101,41 @@ def run_reliable_receiver(node):
     node.log.info(f"RELIABLE receiver done complete={receiver.complete} "
                   f"delivered={len(receiver.delivered)} duplicates={receiver.duplicates}")
 
+
+def run_best_effort(node, dst_vaddr: str, count: int, min_gap: float):
+    # I send each numbered message ONE time: no ACKs and no resends (my baseline)
+    from reliable import BestEffortSender
+
+    network = NetworkAdapter(node, dst_vaddr)
+    sender = BestEffortSender(network, min_gap=min_gap)
+    messages = [f"msg-{i}".encode() for i in range(count)]
+    run_id = int(time.time()) % (2**32)
+
+    result = sender.send_all(dst_vaddr, run_id, messages)
+
+    node.log.info(f"BESTEFFORT result sent={result.data_sent}/{result.total_msgs} "
+                  f"elapsed={result.elapsed:.2f}s")
+
+
+def run_best_effort_receiver(node, count: int, observe_time: float):
+    # I listen for a fixed time (never forever), keep each message once, then report
+    from reliable import BestEffortReceiver
+
+    network = NetworkAdapter(node, None)
+    receiver = BestEffortReceiver(network, observe_time=observe_time)
+    receiver.run()
+    got = len(receiver.delivered)
+    node.log.info(f"BESTEFFORT receiver done delivered={got}/{count} "
+                  f"fraction={got / count:.2f}")
+    
+
 def main():
     # Entry point: choose echo / probe / reliable mode from CLI args.
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--mode", choices=["echo", "probe", "reliable", "reliable-recv", "best-effort", "best-effort-recv"], required=True)
     ap.add_argument("--mode", choices=["echo", "probe", "reliable", "reliable-recv"], required=True)
     ap.add_argument("--drop-once", action="append", default=[], help="TYPE:ID | TYPE:* | TYPE:last (repeatable)")
     ap.add_argument("--port", type=int, default=None, help="Override UDP port (e.g., 0 for random)")
@@ -112,9 +143,17 @@ def main():
     ap.add_argument("--count", type=int, default=5)
     ap.add_argument("--interval", type=float, default=1.0)
     ap.add_argument("--timeout", type=float, default=3.0)
+    ap.add_argument("--min-gap", type=float, default=0.02)
+    ap.add_argument("--ack-timeout", type=float, default=0.5)
+    ap.add_argument("--observe", type=float, default=5.0)
+    ap.add_argument("--drop-once", nargs="*", default=[])
     args = ap.parse_args()
 
     node = open_node(args.config, args.name, seed=args.seed, drop_once=args.drop_once, port=args.port)
+
+    for item in args.drop_once:
+        kind, number = item.split(":")
+        node.drop_once.add((kind, int(number)))
 
     if args.mode == "echo":
         try:
@@ -134,6 +173,8 @@ def main():
     elif args.mode == "probe":
         run_probes(node, args.dst, args.count, args.interval, args.timeout)
 
+    elif args.mode == "reliable":
+        run_reliable(node, args.dst, args.count, args.min_gap, args.ack_timeout)
     elif args.mode == "reliable-recv":
         from reliable import ReliableReceiver
         from netnode import NetworkAdapter
@@ -146,6 +187,12 @@ def main():
 
     elif args.mode == "reliable-recv":
         run_reliable_receiver(node)
+
+    elif args.mode == "best-effort":
+        run_best_effort(node, args.dst, args.count, args.min_gap)
+
+    elif args.mode == "best-effort-recv":
+        run_best_effort_receiver(node, args.count, args.observe)
 
 if __name__ == "__main__":
     main()
