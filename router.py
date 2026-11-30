@@ -5,6 +5,7 @@ import argparse
 from forwarding import ForwardingError, ForwardingTable, prepare_forward
 import packet as P
 from netnode import open_node
+from logfields import fmt
 
 
 def main():
@@ -13,9 +14,10 @@ def main():
     ap.add_argument("--config", required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--drop-once", action="append", default=[])
     args = ap.parse_args()
 
-    node = open_node(args.config, args.name, seed=args.seed)
+    node = open_node(args.config, args.name, seed=args.seed, drop_once=args.drop_once)
 
     # Build the ForwardingTable object using Isabelle's class.
     table = ForwardingTable(

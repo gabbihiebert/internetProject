@@ -110,3 +110,20 @@ Fields Meaning:
 * host.py probe loop can mark a probe as timed out if an older echo arrives late
 * delayed packets can be late by up to the receive timeout (0.1s in routers)
 * These are issues that were discovered during code reviews and will be adressed after midterms!
+
+## Running the Network
+
+To launch the 6-process network, open 6 separate terminals and run:
+
+Terminal 1 (H1): `py host.py --config topology.json --name H1 --mode echo`
+Terminal 2 (Router A): `py router.py --config topology.json --name A --seed 1`
+Terminal 3 (Router B): `py router.py --config topology.json --name B --seed 2`
+Terminal 4 (Router C): `py router.py --config topology.json --name C --seed 3`
+Terminal 5 (Router D): `py router.py --config topology.json --name D --seed 4`
+Terminal 6 (H2): `py host.py --config topology.json --name H2 --mode echo`
+
+To run a probe from H1 to H2 (in a 7th terminal):
+`py host.py --config topology.json --name H1 --mode probe --dst 10.0.0.2 --count 3 --interval 0.5 --timeout 1.0`
+
+To run tests:
+`py test_correlation.py`, `py test_forwarding.py`, etc.
