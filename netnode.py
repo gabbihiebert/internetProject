@@ -17,13 +17,21 @@ MAX_WIRE = 1200
 class NetNode:
     # Base UDP node shared by Host and Router; enforces neighbor-only sends.
 
-    def __init__(self, cfg, name: str, run_id: str = None, seed: int = None):
+    def __init__(self, cfg, name: str, run_id: str = None, seed: int = None, drop_once=None):
         # Bind a UDP socket, remember config, prepare delay heap and logger.
+        
         self.cfg = cfg
         self.name = name
         self.run_id = run_id or time.strftime("%Y%m%d-%H%M%S")
         self._rng = random.Random(seed)
         self._seed = seed
+        self._drop_once = set()
+        
+        for spec in (drop_once or []):
+            t, sep, i = spec.partition(":")
+            if not sep or not t:
+                raise ValueError(f"bad --drop-once spec '{spec}' (want TYPE:ID)")
+            self._drop_once.add((t, i))
 
         d = cfg.device(name)
         self.vaddr = d["virtual_addr"]
@@ -130,7 +138,7 @@ class NetNode:
 class NetworkAdapter:
     # Adapter exposing send(dest, msg_type, msg_id, payload) / recv(timeout) for reliable.py.
 
-    def __init__(self, node: NetNode, dst_vaddr: str):
+    def __init__(self, node: NetNode, dst_vaddr: str = None):
         # Wrap a NetNode so Gabbi's reliable code can call .send and .recv.
         self.node = node
         self.dst_vaddr = dst_vaddr
@@ -180,8 +188,9 @@ class NetworkAdapter:
             self._inbox.append(pkt)
 
 
-def open_node(config_path: str, name: str, run_id: str = None, seed: int = None) -> NetNode:
-    # Load config and return a bound NetNode for the named device.
+def open_node(config_path: str, name: str, run_id: str = None,
+              seed: int = None, drop_once=None, port=None) -> NetNode:
     cfg = load_config(config_path)
-
-    return NetNode(cfg, name, run_id=run_id, seed=seed)
+    if port is not None:
+        cfg._devices[name]["udp_port"] = port
+    return NetNode(cfg, name, run_id=run_id, seed=seed, drop_once=drop_once)
