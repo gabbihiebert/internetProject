@@ -15,9 +15,10 @@ To run them: python test_reliable.py
 # modules for waiting on messages, running two things at once, and testing
 import queue
 import threading
+import time
 import unittest
 
-from reliable import (ReliableSender, ReliableReceiver, BestEffortSender, BestEffortReceiver, Packet, encode, decode, MSG_RDATA, MSG_RACK, MAX_DATA)
+from reliable import (ReliableSender, ReliableReceiver, BestEffortSender, BestEffortReceiver, Packet, encode, decode, MSG_RDATA, MSG_RACK, MAX_DATA, FLAG_LAST)
 
 
 class FakeNet:
@@ -48,6 +49,35 @@ class FakeNet:
             return None
 
 
+class ScriptNet:
+    # a fake network that hands out a fixed list of messages, one per recv call,
+    # and remembers everything I send so my tests can check it
+    def __init__(self, packets):
+        self.packets = list(packets) # the messages I will receive, in order
+        self.sent = [] # everything I sent, as (type, seq) pairs
+
+    def send(self, dest, msg_type, msg_id, payload):
+        # just remember what was sent
+        self.sent.append((msg_type, msg_id))
+
+    def recv(self, timeout):
+        # give out the next message, or wait a tiny bit and say "nothing came"
+        if self.packets:
+            return self.packets.pop(0)
+        time.sleep(min(timeout, 0.01))
+        return None
+
+
+def data_packet(run_id, seq, data, flags=0):
+    # builds a data message as if it arrived from the sender "A"
+    return Packet("A", MSG_RDATA, seq, encode(run_id, seq, flags, data))
+
+
+def ack_packet(run_id, seq):
+    # builds an ACK message as if it arrived from the receiver "B"
+    return Packet("B", MSG_RACK, seq, encode(run_id, seq, 0))
+
+
 def run_transfer(messages, drops=None, lose_all=False):
     # runs one whole transfer and gives back (sender result, receiver)
     drops = drops if drops is not None else []
@@ -66,6 +96,7 @@ def run_transfer(messages, drops=None, lose_all=False):
     result = sender.send_all("B", 1, messages)
     thread.join(timeout=5)
     return result, receiver
+
 
 def run_best_effort(messages, drops=None):
     # same idea as run_transfer, but with the "no promises" sender and receiver
@@ -146,6 +177,43 @@ class TestReliable(unittest.TestCase):
         self.assertNotIn(2, [seq for seq, _ in receiver.delivered])
         self.assertEqual(result.retransmissions, 0)
 
+    def test_duplicate_kept_once_but_acked_twice(self):
+        # message 0 arrives twice: I keep it once, but ACK it both times
+        net = ScriptNet([data_packet(1, 0, b"a"),
+                         data_packet(1, 0, b"a"),
+                         data_packet(1, 1, b"b", FLAG_LAST)])
+        receiver = ReliableReceiver(net, linger=0.1, idle_timeout=0.5)
+        receiver.run()
+        self.assertEqual([d for _, d in receiver.delivered], [b"a", b"b"])
+        self.assertEqual(receiver.duplicates, 1)
+        self.assertEqual(net.sent.count((MSG_RACK, 0)), 2)
+
+    def test_other_run_is_ignored(self):
+        # a message from a different run id must not be kept or ACKed
+        net = ScriptNet([data_packet(1, 0, b"a"),
+                         data_packet(2, 0, b"WRONG"),
+                         data_packet(1, 1, b"b", FLAG_LAST)])
+        receiver = ReliableReceiver(net, linger=0.1, idle_timeout=0.5)
+        receiver.run()
+        self.assertEqual([d for _, d in receiver.delivered], [b"a", b"b"])
+        self.assertEqual(len(net.sent), 2) # only two ACKs went out
+
+    def test_late_ack_is_ignored(self):
+        # an old ACK (for message 0) shows up while I wait for message 1:
+        # I should skip it, keep waiting, and not resend anything
+        net = ScriptNet([ack_packet(1, 0), ack_packet(1, 0), ack_packet(1, 1)])
+        sender = ReliableSender(net, timeout=0.5, max_retries=3)
+        result = sender.send_all("B", 1, [b"a", b"b"])
+        self.assertTrue(result.success)
+        self.assertEqual(result.delivered_acked, 2)
+        self.assertEqual(result.retransmissions, 0)
+
+    def test_receiver_idle_timeout(self):
+        # nothing ever arrives: my receiver must stop by itself, not wait forever
+        receiver = ReliableReceiver(ScriptNet([]), linger=0.1, idle_timeout=0.2)
+        receiver.run()
+        self.assertFalse(receiver.complete)
+        self.assertEqual(receiver.delivered, [])
 
 if __name__ == "__main__":
     unittest.main()
