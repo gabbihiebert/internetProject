@@ -1,0 +1,13 @@
+mode,loss,seed,delivered,complete,retx,elapsed
+best effort,0.0,1,1.0,True,0,0.47
+best effort,0.0,2,1.0,True,0,0.47
+best effort,0.0,3,1.0,True,0,0.46
+stop and wait,0.0,1,1.0,True,0,0.45
+stop and wait,0.0,2,1.0,True,0,0.46
+stop and wait,0.0,3,1.0,True,0,0.46
+best effort,0.05,1,0.85,False,0,0.46
+best effort,0.05,2,1.0,True,0,0.46
+best effort,0.05,3,0.95,False,0,0.46
+stop and wait,0.05,1,1.0,True,4,2.46
+stop and wait,0.05,2,1.0,True,3,1.97
+stop and wait,0.05,3,1.0,True,2,1.46

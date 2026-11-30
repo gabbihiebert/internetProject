@@ -74,7 +74,7 @@ def run_probes(node, dst_vaddr: str, count: int, interval: float, timeout: float
                       extra=f"sent={count} received={done} lost={count-done}"))
 
 
-def run_reliable(node, dst_vaddr: str, count: int, min_gap: float = 0.0, ack_timeout: float = 0.5):
+def run_reliable(node, dst_vaddr: str, count: int, min_gap: float = 0.02, ack_timeout: float = 0.5):
     # Send `count` numbered messages via Gabbi's ReliableSender using our adapter.
     from reliable import ReliableSender
 
@@ -90,6 +90,7 @@ def run_reliable(node, dst_vaddr: str, count: int, min_gap: float = 0.0, ack_tim
                   f"retx={result.retransmissions} elapsed={result.elapsed:.2f}s "
                   f"reason={result.reason}")
 
+
 def run_reliable_receiver(node):
     # I wait for numbered messages and keep each one once, in order
     from reliable import ReliableReceiver
@@ -99,7 +100,8 @@ def run_reliable_receiver(node):
     node.log.info(f"RELIABLE receiver done complete={receiver.complete} "
                   f"delivered={len(receiver.delivered)} duplicates={receiver.duplicates}")
 
-def run_best_effort(node, dst_vaddr: str, count: int, min_gap: float = 0.0):
+
+def run_best_effort(node, dst_vaddr: str, count: int, min_gap: float = 0.02):
     from reliable import BestEffortSender
     network = NetworkAdapter(node, dst_vaddr)
     sender = BestEffortSender(network, min_gap=min_gap)
@@ -117,6 +119,7 @@ def run_best_effort_receiver(node, count: int = 20, observe: float = 5.0):
     receiver.run()
     node.log.info(f"BEST-EFFORT receiver done delivered={len(receiver.delivered)}")
 
+
 def main():
     # Entry point: choose echo / probe / reliable mode from CLI args.
     ap = argparse.ArgumentParser()
@@ -124,15 +127,15 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--mode", choices=["echo", "probe", "reliable", "reliable-recv", "best-effort", "best-effort-recv"], required=True)
-    ap.add_argument("--drop-once", action="append", default=[], help="TYPE:ID | TYPE:* | TYPE:last (repeatable)")
     ap.add_argument("--port", type=int, default=None, help="Override UDP port (e.g., 0 for random)")
     ap.add_argument("--dst", help="destination virtual address (probe/reliable)")
     ap.add_argument("--count", type=int, default=5)
     ap.add_argument("--interval", type=float, default=1.0)
     ap.add_argument("--timeout", type=float, default=3.0)
-    ap.add_argument("--min-gap", type=float, default=0.0, help="min seconds between reliable sends")
-    ap.add_argument("--ack-timeout", type=float, default=0.5, help="seconds to wait for ACK")
-    ap.add_argument("--observe", type=float, default=5.0, help="seconds best-effort receiver listens")
+    ap.add_argument("--min-gap", type=float, default=0.02)
+    ap.add_argument("--ack-timeout", type=float, default=0.5)
+    ap.add_argument("--observe", type=float, default=5.0)
+    ap.add_argument("--drop-once", nargs="*", default=[])
     args = ap.parse_args()
 
     node = open_node(args.config, args.name, seed=args.seed, drop_once=args.drop_once, port=args.port)
@@ -141,14 +144,11 @@ def main():
         try:
             while True:
                 got = node.recv_packet(timeout=0.2)
-
                 if got is not None:
                     try:
                         echo_responder(node)(*got)
-
                     except Exception as e:
                         node.log.exception(f"handler error: {e}")
-
         except KeyboardInterrupt:
             pass
 
