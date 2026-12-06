@@ -118,6 +118,7 @@ def run_reliable(node, dst_vaddr: str, count: int, min_gap: float = 0.02, ack_ti
     # Send `count` numbered messages via Gabbi's ReliableSender using our adapter.
     from reliable import ReliableSender
 
+    show_reliable_logs(node)
     network = NetworkAdapter(node, dst_vaddr)
     sender = ReliableSender(network, timeout=ack_timeout, max_retries=5, min_gap=min_gap)
     messages = [f"msg-{i}".encode() for i in range(count)]
@@ -134,30 +135,42 @@ def run_reliable(node, dst_vaddr: str, count: int, min_gap: float = 0.02, ack_ti
 def run_reliable_receiver(node):
     # I wait for numbered messages and keep each one once, in order
     from reliable import ReliableReceiver
+    show_reliable_logs(node)
     network = NetworkAdapter(node, None)
     receiver = ReliableReceiver(network, linger=2.0, idle_timeout=30.0)
     receiver.run()
+    node.flush_all()
+    # I check that the kept messages are numbered 0, 1, 2, ... with no gaps or repeats
+    order = [seq for seq, _ in receiver.delivered]
+    in_order = order == list(range(len(order)))
     node.log.info(f"RELIABLE receiver done complete={receiver.complete} "
-                  f"delivered={len(receiver.delivered)} duplicates={receiver.duplicates}")
+                  f"delivered={len(receiver.delivered)} duplicates={receiver.duplicates} "
+                  f"in_order={in_order}")
 
 
 def run_best_effort(node, dst_vaddr: str, count: int, min_gap: float = 0.02):
+    # I send each numbered message ONE time: no ACKs and no resends (my baseline)
     from reliable import BestEffortSender
+    show_reliable_logs(node)
     network = NetworkAdapter(node, dst_vaddr)
     sender = BestEffortSender(network, min_gap=min_gap)
     messages = [f"msg-{i}".encode() for i in range(count)]
     run_id = int(time.time()) % (2**32)
     result = sender.send_all(dst_vaddr, run_id, messages)
+    node.flush_all()  # make sure any delayed packets really leave before I quit
     node.log.info(f"BEST-EFFORT result success={result.success} "
                   f"sent={result.data_sent} elapsed={result.elapsed:.2f}s")
 
 
 def run_best_effort_receiver(node, count: int = 20, observe: float = 5.0):
+    # I listen for a fixed time (never forever), keep each message once, then report
     from reliable import BestEffortReceiver
+    show_reliable_logs(node)
     network = NetworkAdapter(node, None)
     receiver = BestEffortReceiver(network, observe_time=observe)
     receiver.run()
-    node.log.info(f"BEST-EFFORT receiver done delivered={len(receiver.delivered)}")
+    node.log.info(f"BEST-EFFORT receiver done delivered={len(receiver.delivered)} "
+                  f"expected={count}")
 
 
 def main():
