@@ -1,0 +1,35 @@
+2026-12-05 23:56:39,567 run=2_drop_data dev=H1 INFO started kind=host vaddr=10.0.0.1 endpoint=('127.0.0.1', 5001) seed=None
+2026-12-05 23:56:39,567 run=2_drop_data dev=H1 INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:39,567 run=2_drop_data dev=H1 INFO event=send run=1796536599 type=DATA seq=0 attempt=1
+2026-12-05 23:56:39,569 run=2_drop_data dev=H1 INFO event=ack run=1796536599 seq=0
+2026-12-05 23:56:39,592 run=2_drop_data dev=H1 INFO event=SEND msg_id=1 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:39,592 run=2_drop_data dev=H1 INFO event=send run=1796536599 type=DATA seq=1 attempt=1
+2026-12-05 23:56:39,593 run=2_drop_data dev=H1 INFO event=ack run=1796536599 seq=1
+2026-12-05 23:56:39,617 run=2_drop_data dev=H1 INFO event=SEND msg_id=2 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:39,617 run=2_drop_data dev=H1 INFO event=send run=1796536599 type=DATA seq=2 attempt=1
+2026-12-05 23:56:39,618 run=2_drop_data dev=H1 INFO event=ack run=1796536599 seq=2
+2026-12-05 23:56:39,642 run=2_drop_data dev=H1 INFO event=DROP msg_id=3 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 link=H1->A reason=drop_once
+2026-12-05 23:56:39,642 run=2_drop_data dev=H1 INFO event=send run=1796536599 type=DATA seq=3 attempt=1
+2026-12-05 23:56:40,143 run=2_drop_data dev=H1 WARNING event=timeout run=1796536599 seq=3 attempt=1
+2026-12-05 23:56:40,144 run=2_drop_data dev=H1 INFO event=SEND msg_id=3 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:40,144 run=2_drop_data dev=H1 INFO event=send run=1796536599 type=DATA seq=3 attempt=2
+2026-12-05 23:56:40,146 run=2_drop_data dev=H1 INFO event=ack run=1796536599 seq=3
+2026-12-05 23:56:40,168 run=2_drop_data dev=H1 INFO event=SEND msg_id=4 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:40,168 run=2_drop_data dev=H1 INFO event=send run=1796536599 type=DATA seq=4 attempt=1
+2026-12-05 23:56:40,172 run=2_drop_data dev=H1 INFO event=ack run=1796536599 seq=4
+2026-12-05 23:56:40,191 run=2_drop_data dev=H1 INFO event=SEND msg_id=5 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:40,191 run=2_drop_data dev=H1 INFO event=send run=1796536599 type=DATA seq=5 attempt=1
+2026-12-05 23:56:40,194 run=2_drop_data dev=H1 INFO event=ack run=1796536599 seq=5
+2026-12-05 23:56:40,214 run=2_drop_data dev=H1 INFO event=SEND msg_id=6 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:40,214 run=2_drop_data dev=H1 INFO event=send run=1796536599 type=DATA seq=6 attempt=1
+2026-12-05 23:56:40,217 run=2_drop_data dev=H1 INFO event=ack run=1796536599 seq=6
+2026-12-05 23:56:40,235 run=2_drop_data dev=H1 INFO event=SEND msg_id=7 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:40,235 run=2_drop_data dev=H1 INFO event=send run=1796536599 type=DATA seq=7 attempt=1
+2026-12-05 23:56:40,238 run=2_drop_data dev=H1 INFO event=ack run=1796536599 seq=7
+2026-12-05 23:56:40,259 run=2_drop_data dev=H1 INFO event=SEND msg_id=8 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:40,260 run=2_drop_data dev=H1 INFO event=send run=1796536599 type=DATA seq=8 attempt=1
+2026-12-05 23:56:40,262 run=2_drop_data dev=H1 INFO event=ack run=1796536599 seq=8
+2026-12-05 23:56:40,281 run=2_drop_data dev=H1 INFO event=SEND msg_id=9 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:40,281 run=2_drop_data dev=H1 INFO event=send run=1796536599 type=DATA seq=9 attempt=1
+2026-12-05 23:56:40,283 run=2_drop_data dev=H1 INFO event=ack run=1796536599 seq=9
+2026-12-05 23:56:40,283 run=2_drop_data dev=H1 INFO RELIABLE result success=True acked=10/10 retx=1 elapsed=0.72s reason=ok

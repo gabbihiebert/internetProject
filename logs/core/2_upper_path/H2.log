@@ -1,0 +1,6 @@
+2026-12-06 10:37:53,940 run=2_upper_path dev=H2 INFO started kind=host vaddr=10.0.0.2 endpoint=('127.0.0.1', 5006) seed=None
+2026-12-06 10:37:54,452 run=2_upper_path dev=H2 INFO event=SEND msg_id=796575074 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:37:54,554 run=2_upper_path dev=H2 INFO event=SEND msg_id=796575075 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:37:54,657 run=2_upper_path dev=H2 INFO event=SEND msg_id=796575076 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:37:54,761 run=2_upper_path dev=H2 INFO event=SEND msg_id=796575077 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:37:54,865 run=2_upper_path dev=H2 INFO event=SEND msg_id=796575078 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43

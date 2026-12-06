@@ -1,0 +1,21 @@
+2026-12-06 10:39:06,917 run=delay0_loss0_seed1 dev=H2 INFO started kind=host vaddr=10.0.0.2 endpoint=('127.0.0.1', 5006) seed=None
+2026-12-06 10:39:07,446 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575147 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:39:07,650 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575148 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:39:07,855 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575149 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:39:08,060 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575150 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:39:08,264 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575151 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:39:08,468 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575152 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:39:08,672 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575153 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:39:08,877 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575154 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:39:09,081 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575155 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:39:09,286 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575156 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:39:09,490 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575157 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=44
+2026-12-06 10:39:09,694 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575158 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=44
+2026-12-06 10:39:09,898 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575159 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=44
+2026-12-06 10:39:10,102 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575160 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=44
+2026-12-06 10:39:10,306 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575161 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=44
+2026-12-06 10:39:10,509 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575162 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=44
+2026-12-06 10:39:10,712 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575163 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=44
+2026-12-06 10:39:10,916 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575164 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=44
+2026-12-06 10:39:11,120 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575165 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=44
+2026-12-06 10:39:11,324 run=delay0_loss0_seed1 dev=H2 INFO event=SEND msg_id=796575166 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=44

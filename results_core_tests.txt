@@ -1,0 +1,24 @@
+PASS  1a multihop H1->H2: 20/20 echoes, trace through A,B,D
+      sent=20 received=20 routers_on_path=['A', 'B', 'D'] trace_lines=21 (see logs/core/1_multihop_h1_to_h2/trace_one_probe.txt)
+PASS  1b multihop H2->H1: 20/20 echoes
+      sent=20 received=20
+PASS  2 2_upper_path: path A-B-D, sends only to neighbors
+      received=5/5 routers_on_path=['A', 'B', 'D'] only_neighbors=True
+PASS  2 2_lower_path: path A-C-D, sends only to neighbors
+      received=5/5 routers_on_path=['A', 'C', 'D'] only_neighbors=True
+PASS  3 forwarding loop A<->B: dropped after a bounded number of hops, H1 times out
+      forward_hops=15 (start hop limit 16) hop_limit_drops=1 h1_timeouts=1
+PASS  4a unknown destination: router A logs and drops it
+      2026-12-06 10:38:04,414 run=4_errors dev=A INFO event=DROP msg_id=777 type=PROBE src=10.0.0.1 dst=10.9.9.9 next_hop=- hop=16 reason=unknown_destination
+PASS  4b invalid packet: router A logs and drops it
+      2026-12-06 10:38:04,414 run=4_errors dev=A WARNING event=DROP msg_id=- type=- src=- dst=- next_hop=- hop=- reason=malformed_packet from=H1 len=20
+PASS  4c missing response: H1 times out 3 times, all routers still running
+      received=0/3 timeouts=3 routers_alive=True
+PASS  5a forced drop at B: 1 probe lost (DROP in B's log), H1 gets 2/3
+      received=2/3 drop_line=2026-12-06 10:38:10,227 run=5a_forced_drop dev=B INFO event=DROP msg_id=796575090 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=D hop=14 link=B->D reason=drop_once
+PASS  5b random loss 30% on A<->B (seeded): drops logged, matching timeouts
+      received=7/20 injected_drops=13 (a probe OR its echo can be dropped)
+PASS  5c 300 ms delay, 0.4 s timeout: echoes come back LATE (no DROP anywhere)
+      late_echoes=3 any_router_drop=False
+PASS  5d 300 ms delay, 2 s timeout: all echo, RTT about 600 ms
+      rtts_ms=[606.5, 606.8, 605.9]

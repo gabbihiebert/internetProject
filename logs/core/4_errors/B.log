@@ -1,0 +1,10 @@
+2026-12-06 10:38:03,472 run=4_errors dev=B INFO started kind=router vaddr=10.0.2.1 endpoint=('127.0.0.1', 5003) seed=101
+2026-12-06 10:38:04,988 run=4_errors dev=B INFO event=RECV msg_id=796575084 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=15 from=A
+2026-12-06 10:38:04,988 run=4_errors dev=B INFO event=FORWARD msg_id=796575084 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=D hop=14 hop_in=15
+2026-12-06 10:38:04,988 run=4_errors dev=B INFO event=SEND msg_id=796575084 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=D hop=14 len=44
+2026-12-06 10:38:06,092 run=4_errors dev=B INFO event=RECV msg_id=796575085 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=15 from=A
+2026-12-06 10:38:06,093 run=4_errors dev=B INFO event=FORWARD msg_id=796575085 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=D hop=14 hop_in=15
+2026-12-06 10:38:06,093 run=4_errors dev=B INFO event=SEND msg_id=796575085 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=D hop=14 len=44
+2026-12-06 10:38:07,195 run=4_errors dev=B INFO event=RECV msg_id=796575086 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=15 from=A
+2026-12-06 10:38:07,196 run=4_errors dev=B INFO event=FORWARD msg_id=796575086 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=D hop=14 hop_in=15
+2026-12-06 10:38:07,196 run=4_errors dev=B INFO event=SEND msg_id=796575086 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=D hop=14 len=44

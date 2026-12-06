@@ -1,0 +1,32 @@
+2026-12-05 23:56:39,058 run=2_drop_data dev=H2 INFO started kind=host vaddr=10.0.0.2 endpoint=('127.0.0.1', 5006) seed=None
+2026-12-05 23:56:39,568 run=2_drop_data dev=H2 INFO event=deliver run=1796536599 seq=0
+2026-12-05 23:56:39,568 run=2_drop_data dev=H2 INFO event=SEND msg_id=0 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:56:39,568 run=2_drop_data dev=H2 INFO event=send run=1796536599 type=ACK seq=0
+2026-12-05 23:56:39,592 run=2_drop_data dev=H2 INFO event=deliver run=1796536599 seq=1
+2026-12-05 23:56:39,593 run=2_drop_data dev=H2 INFO event=SEND msg_id=1 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:56:39,593 run=2_drop_data dev=H2 INFO event=send run=1796536599 type=ACK seq=1
+2026-12-05 23:56:39,617 run=2_drop_data dev=H2 INFO event=deliver run=1796536599 seq=2
+2026-12-05 23:56:39,617 run=2_drop_data dev=H2 INFO event=SEND msg_id=2 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:56:39,617 run=2_drop_data dev=H2 INFO event=send run=1796536599 type=ACK seq=2
+2026-12-05 23:56:40,146 run=2_drop_data dev=H2 INFO event=deliver run=1796536599 seq=3
+2026-12-05 23:56:40,146 run=2_drop_data dev=H2 INFO event=SEND msg_id=3 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:56:40,146 run=2_drop_data dev=H2 INFO event=send run=1796536599 type=ACK seq=3
+2026-12-05 23:56:40,170 run=2_drop_data dev=H2 INFO event=deliver run=1796536599 seq=4
+2026-12-05 23:56:40,171 run=2_drop_data dev=H2 INFO event=SEND msg_id=4 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:56:40,171 run=2_drop_data dev=H2 INFO event=send run=1796536599 type=ACK seq=4
+2026-12-05 23:56:40,193 run=2_drop_data dev=H2 INFO event=deliver run=1796536599 seq=5
+2026-12-05 23:56:40,193 run=2_drop_data dev=H2 INFO event=SEND msg_id=5 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:56:40,193 run=2_drop_data dev=H2 INFO event=send run=1796536599 type=ACK seq=5
+2026-12-05 23:56:40,215 run=2_drop_data dev=H2 INFO event=deliver run=1796536599 seq=6
+2026-12-05 23:56:40,216 run=2_drop_data dev=H2 INFO event=SEND msg_id=6 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:56:40,216 run=2_drop_data dev=H2 INFO event=send run=1796536599 type=ACK seq=6
+2026-12-05 23:56:40,237 run=2_drop_data dev=H2 INFO event=deliver run=1796536599 seq=7
+2026-12-05 23:56:40,237 run=2_drop_data dev=H2 INFO event=SEND msg_id=7 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:56:40,237 run=2_drop_data dev=H2 INFO event=send run=1796536599 type=ACK seq=7
+2026-12-05 23:56:40,261 run=2_drop_data dev=H2 INFO event=deliver run=1796536599 seq=8
+2026-12-05 23:56:40,261 run=2_drop_data dev=H2 INFO event=SEND msg_id=8 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:56:40,261 run=2_drop_data dev=H2 INFO event=send run=1796536599 type=ACK seq=8
+2026-12-05 23:56:40,282 run=2_drop_data dev=H2 INFO event=deliver run=1796536599 seq=9
+2026-12-05 23:56:40,283 run=2_drop_data dev=H2 INFO event=SEND msg_id=9 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:56:40,283 run=2_drop_data dev=H2 INFO event=send run=1796536599 type=ACK seq=9
+2026-12-05 23:56:42,324 run=2_drop_data dev=H2 INFO RELIABLE receiver done complete=True delivered=10 duplicates=0 in_order=True

@@ -1,5 +1,5 @@
 # Python leftover files that should not be committed
-logs/
 topology_experiment.json
+runs/
 __pycache__/
 *.pyc

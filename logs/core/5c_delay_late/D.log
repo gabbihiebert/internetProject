@@ -1,0 +1,19 @@
+2026-12-06 10:38:29,988 run=5c_delay_late dev=D INFO started kind=router vaddr=10.0.4.1 endpoint=('127.0.0.1', 5005) seed=301
+2026-12-06 10:38:31,812 run=5c_delay_late dev=D INFO event=RECV msg_id=796575111 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=14 from=B
+2026-12-06 10:38:31,813 run=5c_delay_late dev=D INFO event=FORWARD msg_id=796575111 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=H2 hop=13 hop_in=14
+2026-12-06 10:38:31,813 run=5c_delay_late dev=D INFO event=SEND msg_id=796575111 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=H2 hop=13 len=44
+2026-12-06 10:38:31,814 run=5c_delay_late dev=D INFO event=RECV msg_id=796575111 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=16 from=H2
+2026-12-06 10:38:31,814 run=5c_delay_late dev=D INFO event=FORWARD msg_id=796575111 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=B hop=15 hop_in=16
+2026-12-06 10:38:31,814 run=5c_delay_late dev=D INFO event=SEND msg_id=796575111 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=B hop=15 len=43
+2026-12-06 10:38:32,716 run=5c_delay_late dev=D INFO event=RECV msg_id=796575112 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=14 from=B
+2026-12-06 10:38:32,716 run=5c_delay_late dev=D INFO event=FORWARD msg_id=796575112 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=H2 hop=13 hop_in=14
+2026-12-06 10:38:32,717 run=5c_delay_late dev=D INFO event=SEND msg_id=796575112 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=H2 hop=13 len=44
+2026-12-06 10:38:32,717 run=5c_delay_late dev=D INFO event=RECV msg_id=796575112 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=16 from=H2
+2026-12-06 10:38:32,717 run=5c_delay_late dev=D INFO event=FORWARD msg_id=796575112 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=B hop=15 hop_in=16
+2026-12-06 10:38:32,717 run=5c_delay_late dev=D INFO event=SEND msg_id=796575112 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=B hop=15 len=43
+2026-12-06 10:38:33,619 run=5c_delay_late dev=D INFO event=RECV msg_id=796575113 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=14 from=B
+2026-12-06 10:38:33,619 run=5c_delay_late dev=D INFO event=FORWARD msg_id=796575113 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=H2 hop=13 hop_in=14
+2026-12-06 10:38:33,620 run=5c_delay_late dev=D INFO event=SEND msg_id=796575113 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=H2 hop=13 len=44
+2026-12-06 10:38:33,620 run=5c_delay_late dev=D INFO event=RECV msg_id=796575113 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=16 from=H2
+2026-12-06 10:38:33,620 run=5c_delay_late dev=D INFO event=FORWARD msg_id=796575113 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=B hop=15 hop_in=16
+2026-12-06 10:38:33,620 run=5c_delay_late dev=D INFO event=SEND msg_id=796575113 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=B hop=15 len=43

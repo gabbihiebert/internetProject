@@ -1,0 +1,1 @@
+2026-12-05 23:57:23,870 run=stop-and-wait_loss0_seed3 dev=C INFO started kind=router vaddr=10.0.3.1 endpoint=('127.0.0.1', 5004) seed=203

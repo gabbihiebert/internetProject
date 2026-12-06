@@ -1,0 +1,4 @@
+2026-12-06 10:38:00,413 run=3_hop_limit_loop dev=H1 INFO started kind=host vaddr=10.0.0.1 endpoint=('127.0.0.1', 5001) seed=None
+2026-12-06 10:38:00,414 run=3_hop_limit_loop dev=H1 INFO event=SEND msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:38:02,415 run=3_hop_limit_loop dev=H1 INFO event=TIMEOUT msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=- reason=no_echo
+2026-12-06 10:38:02,517 run=3_hop_limit_loop dev=H1 INFO event=SUMMARY msg_id=- type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=- sent=1 received=0 lost=1 timeouts=1 success_rate=0.000 avg_rtt_ms=0.0

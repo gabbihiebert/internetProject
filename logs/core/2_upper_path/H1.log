@@ -1,0 +1,12 @@
+2026-12-06 10:37:54,451 run=2_upper_path dev=H1 INFO started kind=host vaddr=10.0.0.1 endpoint=('127.0.0.1', 5001) seed=None
+2026-12-06 10:37:54,451 run=2_upper_path dev=H1 INFO event=SEND msg_id=796575074 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:37:54,452 run=2_upper_path dev=H1 INFO event=ECHO_MATCH msg_id=796575074 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=13 rtt_ms=1.3
+2026-12-06 10:37:54,553 run=2_upper_path dev=H1 INFO event=SEND msg_id=796575075 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:37:54,554 run=2_upper_path dev=H1 INFO event=ECHO_MATCH msg_id=796575075 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=13 rtt_ms=1.0
+2026-12-06 10:37:54,655 run=2_upper_path dev=H1 INFO event=SEND msg_id=796575076 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:37:54,657 run=2_upper_path dev=H1 INFO event=ECHO_MATCH msg_id=796575076 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=13 rtt_ms=2.6
+2026-12-06 10:37:54,759 run=2_upper_path dev=H1 INFO event=SEND msg_id=796575077 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:37:54,762 run=2_upper_path dev=H1 INFO event=ECHO_MATCH msg_id=796575077 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=13 rtt_ms=3.5
+2026-12-06 10:37:54,863 run=2_upper_path dev=H1 INFO event=SEND msg_id=796575078 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:37:54,866 run=2_upper_path dev=H1 INFO event=ECHO_MATCH msg_id=796575078 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=13 rtt_ms=3.4
+2026-12-06 10:37:54,968 run=2_upper_path dev=H1 INFO event=SUMMARY msg_id=- type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=- sent=5 received=5 lost=0 timeouts=0 success_rate=1.000 avg_rtt_ms=2.3

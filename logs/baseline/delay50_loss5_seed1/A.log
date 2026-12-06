@@ -1,0 +1,129 @@
+2026-12-06 10:40:12,564 run=delay50_loss5_seed1 dev=A INFO started kind=router vaddr=10.0.1.1 endpoint=('127.0.0.1', 5002) seed=1
+2026-12-06 10:40:14,089 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575214 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:14,089 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575214 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:14,089 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575214 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:14,140 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575214 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:40:14,193 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575214 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:14,193 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575214 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:14,193 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575214 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=43
+2026-12-06 10:40:14,395 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575215 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:14,395 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575215 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:14,395 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575215 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:14,446 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575215 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:40:14,499 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575215 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:14,500 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575215 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:14,500 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575215 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=43
+2026-12-06 10:40:14,701 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575216 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:14,701 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575216 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:14,702 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575216 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:14,753 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575216 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:40:14,806 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575216 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:14,807 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575216 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:14,807 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575216 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=43
+2026-12-06 10:40:15,009 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575217 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:15,009 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575217 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:15,009 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575217 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:15,061 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575217 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:40:15,113 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575217 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:15,113 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575217 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:15,113 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575217 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=43
+2026-12-06 10:40:15,315 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575218 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:15,315 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575218 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:15,315 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575218 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:15,366 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575218 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:40:15,420 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575218 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:15,420 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575218 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:15,420 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575218 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=43
+2026-12-06 10:40:15,623 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575219 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:15,623 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575219 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:15,623 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575219 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:15,674 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575219 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:40:15,727 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575219 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:15,727 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575219 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:15,727 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575219 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=43
+2026-12-06 10:40:15,929 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575220 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:15,930 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575220 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:15,930 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575220 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:15,981 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575220 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:40:16,034 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575220 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:16,034 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575220 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:16,034 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575220 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=43
+2026-12-06 10:40:16,236 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575221 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:16,237 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575221 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:16,237 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575221 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:16,288 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575221 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:40:16,341 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575221 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:16,341 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575221 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:16,342 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575221 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=43
+2026-12-06 10:40:16,544 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575222 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:16,544 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575222 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:16,544 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575222 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:16,596 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575222 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:40:16,649 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575222 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:16,649 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575222 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:16,649 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575222 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=43
+2026-12-06 10:40:16,852 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575223 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:16,852 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575223 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:16,852 run=delay50_loss5_seed1 dev=A INFO event=DROP msg_id=796575223 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B reason=injected_loss loss=0.05 seed=1
+2026-12-06 10:40:18,055 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575224 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:18,055 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575224 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:18,055 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575224 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:18,107 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575224 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-06 10:40:18,160 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575224 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:18,160 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575224 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:18,160 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575224 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=44
+2026-12-06 10:40:18,363 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575225 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:18,363 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575225 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:18,363 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575225 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:18,414 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575225 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-06 10:40:18,467 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575225 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:18,468 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575225 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:18,468 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575225 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=44
+2026-12-06 10:40:18,671 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575226 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:18,671 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575226 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:18,671 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575226 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:18,723 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575226 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-06 10:40:18,776 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575226 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:18,776 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575226 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:18,776 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575226 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=44
+2026-12-06 10:40:18,978 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575227 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:18,978 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575227 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:18,978 run=delay50_loss5_seed1 dev=A INFO event=DROP msg_id=796575227 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B reason=injected_loss loss=0.05 seed=1
+2026-12-06 10:40:20,182 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575228 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:20,182 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575228 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:20,182 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575228 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:20,233 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575228 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-06 10:40:20,286 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575228 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:20,286 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575228 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:20,286 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575228 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=44
+2026-12-06 10:40:20,488 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575229 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:20,489 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575229 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:20,489 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575229 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:20,540 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575229 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-06 10:40:20,593 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575229 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:20,593 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575229 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:20,593 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575229 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=44
+2026-12-06 10:40:20,796 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575230 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:20,796 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575230 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:20,796 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575230 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:20,847 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575230 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-06 10:40:20,901 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575230 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:20,901 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575230 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:20,901 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575230 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=44
+2026-12-06 10:40:21,103 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575231 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:21,103 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575231 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:21,104 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575231 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:21,155 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575231 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-06 10:40:21,208 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575231 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:21,208 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575231 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:21,208 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575231 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=44
+2026-12-06 10:40:21,411 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575232 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:21,411 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575232 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:21,411 run=delay50_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=796575232 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=50.0
+2026-12-06 10:40:21,462 run=delay50_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=796575232 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-06 10:40:21,515 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575232 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-06 10:40:21,515 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575232 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-06 10:40:21,516 run=delay50_loss5_seed1 dev=A INFO event=SEND msg_id=796575232 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=44
+2026-12-06 10:40:21,717 run=delay50_loss5_seed1 dev=A INFO event=RECV msg_id=796575233 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:40:21,718 run=delay50_loss5_seed1 dev=A INFO event=FORWARD msg_id=796575233 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:40:21,718 run=delay50_loss5_seed1 dev=A INFO event=DROP msg_id=796575233 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B reason=injected_loss loss=0.05 seed=1
