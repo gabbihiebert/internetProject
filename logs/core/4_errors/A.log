@@ -1,0 +1,15 @@
+2026-12-06 10:38:03,472 run=4_errors dev=A INFO started kind=router vaddr=10.0.1.1 endpoint=('127.0.0.1', 5002) seed=1
+2026-12-06 10:38:04,413 run=4_errors dev=A INFO event=RECV msg_id=777 type=PROBE src=10.0.0.1 dst=10.9.9.9 next_hop=- hop=16 from=H1
+No forwarding entry for destination 10.9.9.9
+2026-12-06 10:38:04,414 run=4_errors dev=A INFO event=DROP msg_id=777 type=PROBE src=10.0.0.1 dst=10.9.9.9 next_hop=- hop=16 reason=unknown_destination
+Data does not contain a complete packet header
+2026-12-06 10:38:04,414 run=4_errors dev=A WARNING event=DROP msg_id=- type=- src=- dst=- next_hop=- hop=- reason=malformed_packet from=H1 len=20
+2026-12-06 10:38:04,988 run=4_errors dev=A INFO event=RECV msg_id=796575084 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:38:04,988 run=4_errors dev=A INFO event=FORWARD msg_id=796575084 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:38:04,988 run=4_errors dev=A INFO event=SEND msg_id=796575084 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:38:06,092 run=4_errors dev=A INFO event=RECV msg_id=796575085 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:38:06,092 run=4_errors dev=A INFO event=FORWARD msg_id=796575085 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:38:06,092 run=4_errors dev=A INFO event=SEND msg_id=796575085 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:38:07,195 run=4_errors dev=A INFO event=RECV msg_id=796575086 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:38:07,195 run=4_errors dev=A INFO event=FORWARD msg_id=796575086 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:38:07,195 run=4_errors dev=A INFO event=SEND msg_id=796575086 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44

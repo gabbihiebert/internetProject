@@ -1,0 +1,8 @@
+2026-12-06 10:38:10,226 run=5a_forced_drop dev=H1 INFO started kind=host vaddr=10.0.0.1 endpoint=('127.0.0.1', 5001) seed=None
+2026-12-06 10:38:10,226 run=5a_forced_drop dev=H1 INFO event=SEND msg_id=796575090 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:38:11,228 run=5a_forced_drop dev=H1 INFO event=TIMEOUT msg_id=796575090 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=- reason=no_echo
+2026-12-06 10:38:11,330 run=5a_forced_drop dev=H1 INFO event=SEND msg_id=796575091 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:38:11,332 run=5a_forced_drop dev=H1 INFO event=ECHO_MATCH msg_id=796575091 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=13 rtt_ms=2.2
+2026-12-06 10:38:11,433 run=5a_forced_drop dev=H1 INFO event=SEND msg_id=796575092 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:38:11,436 run=5a_forced_drop dev=H1 INFO event=ECHO_MATCH msg_id=796575092 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=13 rtt_ms=3.4
+2026-12-06 10:38:11,536 run=5a_forced_drop dev=H1 INFO event=SUMMARY msg_id=- type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=- sent=3 received=2 lost=1 timeouts=1 success_rate=0.667 avg_rtt_ms=2.8

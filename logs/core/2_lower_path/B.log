@@ -1,0 +1,1 @@
+2026-12-06 10:37:55,884 run=2_lower_path dev=B INFO started kind=router vaddr=10.0.2.1 endpoint=('127.0.0.1', 5003) seed=101

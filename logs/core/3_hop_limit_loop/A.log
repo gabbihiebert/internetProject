@@ -1,0 +1,25 @@
+2026-12-06 10:37:58,880 run=3_hop_limit_loop dev=A INFO started kind=router vaddr=10.0.1.1 endpoint=('127.0.0.1', 5002) seed=1
+2026-12-06 10:38:00,414 run=3_hop_limit_loop dev=A INFO event=RECV msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-06 10:38:00,414 run=3_hop_limit_loop dev=A INFO event=FORWARD msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-06 10:38:00,414 run=3_hop_limit_loop dev=A INFO event=SEND msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=44
+2026-12-06 10:38:00,414 run=3_hop_limit_loop dev=A INFO event=RECV msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=14 from=B
+2026-12-06 10:38:00,414 run=3_hop_limit_loop dev=A INFO event=FORWARD msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=13 hop_in=14
+2026-12-06 10:38:00,414 run=3_hop_limit_loop dev=A INFO event=SEND msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=13 len=44
+2026-12-06 10:38:00,414 run=3_hop_limit_loop dev=A INFO event=RECV msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=12 from=B
+2026-12-06 10:38:00,414 run=3_hop_limit_loop dev=A INFO event=FORWARD msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=11 hop_in=12
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=SEND msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=11 len=44
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=RECV msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=10 from=B
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=FORWARD msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=9 hop_in=10
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=SEND msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=9 len=43
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=RECV msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=8 from=B
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=FORWARD msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=7 hop_in=8
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=SEND msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=7 len=43
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=RECV msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=6 from=B
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=FORWARD msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=5 hop_in=6
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=SEND msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=5 len=43
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=RECV msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=4 from=B
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=FORWARD msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=3 hop_in=4
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=SEND msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=3 len=43
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=RECV msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=2 from=B
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=FORWARD msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=1 hop_in=2
+2026-12-06 10:38:00,415 run=3_hop_limit_loop dev=A INFO event=SEND msg_id=796575080 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=1 len=43

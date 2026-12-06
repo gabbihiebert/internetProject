@@ -1,0 +1,62 @@
+2026-12-05 23:57:15,077 run=stop-and-wait_loss0_seed1 dev=H2 INFO started kind=host vaddr=10.0.0.2 endpoint=('127.0.0.1', 5006) seed=401
+2026-12-05 23:57:15,608 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=0
+2026-12-05 23:57:15,608 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=0 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:57:15,608 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=0
+2026-12-05 23:57:15,651 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=1
+2026-12-05 23:57:15,651 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=1 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:57:15,651 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=1
+2026-12-05 23:57:15,694 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=2
+2026-12-05 23:57:15,694 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=2 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:57:15,694 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=2
+2026-12-05 23:57:15,739 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=3
+2026-12-05 23:57:15,739 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=3 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:57:15,739 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=3
+2026-12-05 23:57:15,785 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=4
+2026-12-05 23:57:15,786 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=4 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:57:15,786 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=4
+2026-12-05 23:57:15,831 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=5
+2026-12-05 23:57:15,831 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=5 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:57:15,831 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=5
+2026-12-05 23:57:15,876 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=6
+2026-12-05 23:57:15,876 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=6 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:57:15,876 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=6
+2026-12-05 23:57:15,920 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=7
+2026-12-05 23:57:15,920 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=7 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:57:15,920 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=7
+2026-12-05 23:57:15,966 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=8
+2026-12-05 23:57:15,966 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=8 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:57:15,966 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=8
+2026-12-05 23:57:16,010 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=9
+2026-12-05 23:57:16,011 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=9 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=37
+2026-12-05 23:57:16,011 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=9
+2026-12-05 23:57:16,056 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=10
+2026-12-05 23:57:16,056 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=10 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=38
+2026-12-05 23:57:16,056 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=10
+2026-12-05 23:57:16,100 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=11
+2026-12-05 23:57:16,101 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=11 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=38
+2026-12-05 23:57:16,101 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=11
+2026-12-05 23:57:16,145 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=12
+2026-12-05 23:57:16,145 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=12 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=38
+2026-12-05 23:57:16,145 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=12
+2026-12-05 23:57:16,191 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=13
+2026-12-05 23:57:16,191 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=13 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=38
+2026-12-05 23:57:16,191 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=13
+2026-12-05 23:57:16,235 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=14
+2026-12-05 23:57:16,235 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=14 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=38
+2026-12-05 23:57:16,236 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=14
+2026-12-05 23:57:16,279 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=15
+2026-12-05 23:57:16,279 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=15 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=38
+2026-12-05 23:57:16,279 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=15
+2026-12-05 23:57:16,324 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=16
+2026-12-05 23:57:16,324 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=16 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=38
+2026-12-05 23:57:16,324 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=16
+2026-12-05 23:57:16,370 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=17
+2026-12-05 23:57:16,370 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=17 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=38
+2026-12-05 23:57:16,370 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=17
+2026-12-05 23:57:16,415 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=18
+2026-12-05 23:57:16,415 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=18 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=38
+2026-12-05 23:57:16,415 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=18
+2026-12-05 23:57:16,460 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=deliver run=1796536635 seq=19
+2026-12-05 23:57:16,460 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=SEND msg_id=19 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=38
+2026-12-05 23:57:16,460 run=stop-and-wait_loss0_seed1 dev=H2 INFO event=send run=1796536635 type=ACK seq=19
+2026-12-05 23:57:18,501 run=stop-and-wait_loss0_seed1 dev=H2 INFO RELIABLE receiver done complete=True delivered=20 duplicates=0 in_order=True

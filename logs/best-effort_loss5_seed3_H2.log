@@ -1,0 +1,21 @@
+2026-12-05 23:57:40,778 run=best-effort_loss5_seed3 dev=H2 INFO started kind=host vaddr=10.0.0.2 endpoint=('127.0.0.1', 5006) seed=403
+2026-12-05 23:57:41,310 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=0
+2026-12-05 23:57:41,334 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=1
+2026-12-05 23:57:41,359 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=2
+2026-12-05 23:57:41,385 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=3
+2026-12-05 23:57:41,409 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=4
+2026-12-05 23:57:41,435 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=5
+2026-12-05 23:57:41,484 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=7
+2026-12-05 23:57:41,508 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=8
+2026-12-05 23:57:41,532 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=9
+2026-12-05 23:57:41,556 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=10
+2026-12-05 23:57:41,577 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=11
+2026-12-05 23:57:41,600 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=12
+2026-12-05 23:57:41,625 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=13
+2026-12-05 23:57:41,649 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=14
+2026-12-05 23:57:41,674 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=15
+2026-12-05 23:57:41,695 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=16
+2026-12-05 23:57:41,721 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=17
+2026-12-05 23:57:41,746 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=18
+2026-12-05 23:57:41,769 run=best-effort_loss5_seed3 dev=H2 INFO event=deliver run=1796536661 seq=19
+2026-12-05 23:57:44,780 run=best-effort_loss5_seed3 dev=H2 INFO BEST-EFFORT receiver done delivered=19 expected=20

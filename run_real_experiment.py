@@ -27,8 +27,8 @@ DST = "10.0.0.2" # H2's virtual address
 COUNT = 20 # same 20 messages every time
 LOSS_LEVELS = [0.0, 0.05] # 0% and 5% loss
 RUNS = 3 # repeats of each condition
-DELAY_MS = 0 # added delay on the A<->B link
-MIN_GAP = 0.02 # my speed limit for BOTH senders
+DELAY_MS = 20 # added delay on the A<->B link (each direction), same for every run
+MIN_GAP = 0.02 # my speed limit for BOTH senders (at most 50 messages per second)
 ACK_TIMEOUT = 0.5 # stop and wait resends after this long
 OBSERVE = 4.0 # best effort receiver listens this long
 
@@ -51,7 +51,9 @@ def start(script, name, seed, extra, logfile):
     # start one router/host in the background, writing its log to a file
     out = open(logfile, "w")
     cmd = [sys.executable, script, "--config", TEST_CONFIG, "--name", name, "--seed", str(seed)] + extra
-    proc = subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT)
+    # all 6 processes of one run share a run id in their logs (like "stop-and-wait_loss5_seed1")
+    env = dict(os.environ, RUN_ID=os.path.basename(logfile).rsplit("_", 1)[0])
+    proc = subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT, env=env)
     out.close() # the new process keeps its own copy of the file
     return proc
 
@@ -106,8 +108,8 @@ def run_once(mode, loss, seed):
     receiver_log = read(f"logs/{tag}_H2.log")
 
     if mode == "best effort":
-        s = re.search(r"BESTEFFORT result sent=\d+/\d+ elapsed=([\d.]+)s", sender_log)
-        r = re.search(r"BESTEFFORT receiver done delivered=(\d+)/", receiver_log)
+        s = re.search(r"BEST-EFFORT result success=\w+ sent=\d+ elapsed=([\d.]+)s", sender_log)
+        r = re.search(r"BEST-EFFORT receiver done delivered=(\d+)", receiver_log)
         delivered = int(r.group(1)) if r else 0
         retx = 0  # best effort never resends
         elapsed = float(s.group(1)) if s else 0.0

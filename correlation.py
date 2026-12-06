@@ -47,8 +47,13 @@ class RequestTable:
             return None
         if not req.matches(pkt):
             return None
+        # A reply that shows up after the deadline is LATE: that probe was
+        # already counted as a timeout, so I don't count it as a success too.
+        now = time.monotonic()
+        if now >= req.deadline:
+            return None
         req.done = True
-        req.rtt_ms = (time.monotonic() - req.sent_at) * 1000.0
+        req.rtt_ms = (now - req.sent_at) * 1000.0
         return req
 
     def expired(self):

@@ -1,0 +1,4 @@
+2026-12-06 10:38:31,000 run=5c_delay_late dev=H2 INFO started kind=host vaddr=10.0.0.2 endpoint=('127.0.0.1', 5006) seed=None
+2026-12-06 10:38:31,813 run=5c_delay_late dev=H2 INFO event=SEND msg_id=796575111 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:38:32,717 run=5c_delay_late dev=H2 INFO event=SEND msg_id=796575112 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43
+2026-12-06 10:38:33,620 run=5c_delay_late dev=H2 INFO event=SEND msg_id=796575113 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=D hop=16 len=43

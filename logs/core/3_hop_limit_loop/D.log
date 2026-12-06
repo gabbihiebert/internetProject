@@ -1,0 +1,1 @@
+2026-12-06 10:37:58,880 run=3_hop_limit_loop dev=D INFO started kind=router vaddr=10.0.4.1 endpoint=('127.0.0.1', 5005) seed=301

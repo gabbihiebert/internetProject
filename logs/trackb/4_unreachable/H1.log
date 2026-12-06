@@ -1,0 +1,21 @@
+2026-12-05 23:56:48,534 run=4_unreachable dev=H1 INFO started kind=host vaddr=10.0.0.1 endpoint=('127.0.0.1', 5001) seed=None
+2026-12-05 23:56:48,535 run=4_unreachable dev=H1 INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:48,535 run=4_unreachable dev=H1 INFO event=send run=1796536608 type=DATA seq=0 attempt=1
+2026-12-05 23:56:49,036 run=4_unreachable dev=H1 WARNING event=timeout run=1796536608 seq=0 attempt=1
+2026-12-05 23:56:49,037 run=4_unreachable dev=H1 INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:49,037 run=4_unreachable dev=H1 INFO event=send run=1796536608 type=DATA seq=0 attempt=2
+2026-12-05 23:56:49,539 run=4_unreachable dev=H1 WARNING event=timeout run=1796536608 seq=0 attempt=2
+2026-12-05 23:56:49,539 run=4_unreachable dev=H1 INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:49,539 run=4_unreachable dev=H1 INFO event=send run=1796536608 type=DATA seq=0 attempt=3
+2026-12-05 23:56:50,041 run=4_unreachable dev=H1 WARNING event=timeout run=1796536608 seq=0 attempt=3
+2026-12-05 23:56:50,041 run=4_unreachable dev=H1 INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:50,041 run=4_unreachable dev=H1 INFO event=send run=1796536608 type=DATA seq=0 attempt=4
+2026-12-05 23:56:50,543 run=4_unreachable dev=H1 WARNING event=timeout run=1796536608 seq=0 attempt=4
+2026-12-05 23:56:50,544 run=4_unreachable dev=H1 INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:50,544 run=4_unreachable dev=H1 INFO event=send run=1796536608 type=DATA seq=0 attempt=5
+2026-12-05 23:56:51,046 run=4_unreachable dev=H1 WARNING event=timeout run=1796536608 seq=0 attempt=5
+2026-12-05 23:56:51,047 run=4_unreachable dev=H1 INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:51,047 run=4_unreachable dev=H1 INFO event=send run=1796536608 type=DATA seq=0 attempt=6
+2026-12-05 23:56:51,548 run=4_unreachable dev=H1 WARNING event=timeout run=1796536608 seq=0 attempt=6
+2026-12-05 23:56:51,549 run=4_unreachable dev=H1 ERROR event=fail run=1796536608 seq=0 reason=retry_limit
+2026-12-05 23:56:51,549 run=4_unreachable dev=H1 INFO RELIABLE result success=False acked=0/10 retx=5 elapsed=3.01s reason=retry limit at seq 0

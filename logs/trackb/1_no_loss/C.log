@@ -1,0 +1,1 @@
+2026-12-05 23:56:33,876 run=1_no_loss dev=C INFO started kind=router vaddr=10.0.3.1 endpoint=('127.0.0.1', 5004) seed=201

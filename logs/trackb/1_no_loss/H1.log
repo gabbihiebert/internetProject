@@ -1,0 +1,32 @@
+2026-12-05 23:56:35,377 run=1_no_loss dev=H1 INFO started kind=host vaddr=10.0.0.1 endpoint=('127.0.0.1', 5001) seed=None
+2026-12-05 23:56:35,377 run=1_no_loss dev=H1 INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:35,377 run=1_no_loss dev=H1 INFO event=send run=1796536595 type=DATA seq=0 attempt=1
+2026-12-05 23:56:35,379 run=1_no_loss dev=H1 INFO event=ack run=1796536595 seq=0
+2026-12-05 23:56:35,402 run=1_no_loss dev=H1 INFO event=SEND msg_id=1 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:35,402 run=1_no_loss dev=H1 INFO event=send run=1796536595 type=DATA seq=1 attempt=1
+2026-12-05 23:56:35,403 run=1_no_loss dev=H1 INFO event=ack run=1796536595 seq=1
+2026-12-05 23:56:35,427 run=1_no_loss dev=H1 INFO event=SEND msg_id=2 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:35,427 run=1_no_loss dev=H1 INFO event=send run=1796536595 type=DATA seq=2 attempt=1
+2026-12-05 23:56:35,428 run=1_no_loss dev=H1 INFO event=ack run=1796536595 seq=2
+2026-12-05 23:56:35,452 run=1_no_loss dev=H1 INFO event=SEND msg_id=3 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:35,452 run=1_no_loss dev=H1 INFO event=send run=1796536595 type=DATA seq=3 attempt=1
+2026-12-05 23:56:35,452 run=1_no_loss dev=H1 INFO event=ack run=1796536595 seq=3
+2026-12-05 23:56:35,476 run=1_no_loss dev=H1 INFO event=SEND msg_id=4 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:35,476 run=1_no_loss dev=H1 INFO event=send run=1796536595 type=DATA seq=4 attempt=1
+2026-12-05 23:56:35,477 run=1_no_loss dev=H1 INFO event=ack run=1796536595 seq=4
+2026-12-05 23:56:35,501 run=1_no_loss dev=H1 INFO event=SEND msg_id=5 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:35,501 run=1_no_loss dev=H1 INFO event=send run=1796536595 type=DATA seq=5 attempt=1
+2026-12-05 23:56:35,503 run=1_no_loss dev=H1 INFO event=ack run=1796536595 seq=5
+2026-12-05 23:56:35,525 run=1_no_loss dev=H1 INFO event=SEND msg_id=6 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:35,525 run=1_no_loss dev=H1 INFO event=send run=1796536595 type=DATA seq=6 attempt=1
+2026-12-05 23:56:35,528 run=1_no_loss dev=H1 INFO event=ack run=1796536595 seq=6
+2026-12-05 23:56:35,549 run=1_no_loss dev=H1 INFO event=SEND msg_id=7 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:35,549 run=1_no_loss dev=H1 INFO event=send run=1796536595 type=DATA seq=7 attempt=1
+2026-12-05 23:56:35,552 run=1_no_loss dev=H1 INFO event=ack run=1796536595 seq=7
+2026-12-05 23:56:35,570 run=1_no_loss dev=H1 INFO event=SEND msg_id=8 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:35,570 run=1_no_loss dev=H1 INFO event=send run=1796536595 type=DATA seq=8 attempt=1
+2026-12-05 23:56:35,574 run=1_no_loss dev=H1 INFO event=ack run=1796536595 seq=8
+2026-12-05 23:56:35,590 run=1_no_loss dev=H1 INFO event=SEND msg_id=9 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=43
+2026-12-05 23:56:35,591 run=1_no_loss dev=H1 INFO event=send run=1796536595 type=DATA seq=9 attempt=1
+2026-12-05 23:56:35,593 run=1_no_loss dev=H1 INFO event=ack run=1796536595 seq=9
+2026-12-05 23:56:35,593 run=1_no_loss dev=H1 INFO RELIABLE result success=True acked=10/10 retx=0 elapsed=0.22s reason=ok

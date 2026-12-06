@@ -1,0 +1,11 @@
+PASS  1 no loss: all 10 arrive once, in order
+      sender:   {'success': True, 'acked': 10, 'retx': 0, 'elapsed': 0.22}
+      receiver: {'complete': True, 'delivered': 10, 'duplicates': 0, 'in_order': True}
+PASS  2 drop data seq 3: resent once, all arrive
+      sender:   {'success': True, 'acked': 10, 'retx': 1, 'elapsed': 0.72}
+      receiver: {'complete': True, 'delivered': 10, 'duplicates': 0, 'in_order': True}
+PASS  3 drop final ACK (seq 9): duplicate re-ACKed, sender finishes
+      sender:   {'success': True, 'acked': 10, 'retx': 1, 'elapsed': 0.72}
+      receiver: {'complete': True, 'delivered': 10, 'duplicates': 1, 'in_order': True}
+PASS  4 unreachable: sender gives up after retry limit
+      sender:   {'success': False, 'acked': 0, 'retx': 5, 'elapsed': 3.01}

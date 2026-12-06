@@ -1,0 +1,153 @@
+2026-12-05 23:57:45,241 run=stop-and-wait_loss5_seed1 dev=A INFO started kind=router vaddr=10.0.1.1 endpoint=('127.0.0.1', 5002) seed=1
+2026-12-05 23:57:46,767 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:46,767 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:46,767 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:46,789 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:57:46,811 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=0 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:46,811 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=0 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:46,811 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=0 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=37
+2026-12-05 23:57:46,811 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=1 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:46,811 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=1 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:46,811 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=1 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:46,832 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=1 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:57:46,854 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=1 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:46,854 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=1 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:46,854 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=1 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=37
+2026-12-05 23:57:46,855 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=2 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:46,855 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=2 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:46,855 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=2 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:46,876 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=2 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:57:46,899 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=2 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:46,899 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=2 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:46,899 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=2 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=37
+2026-12-05 23:57:46,899 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=3 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:46,899 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=3 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:46,900 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=3 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:46,921 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=3 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:57:46,944 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=3 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:46,945 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=3 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:46,945 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=3 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=37
+2026-12-05 23:57:46,945 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=4 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:46,945 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=4 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:46,946 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=4 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:46,966 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=4 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:57:46,990 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=4 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:46,990 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=4 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:46,990 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=4 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=37
+2026-12-05 23:57:46,991 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=5 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:46,991 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=5 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:46,991 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=5 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:47,012 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=5 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:57:47,034 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=5 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:47,034 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=5 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:47,034 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=5 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=37
+2026-12-05 23:57:47,035 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=6 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:47,035 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=6 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:47,036 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=6 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:47,057 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=6 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:57:47,080 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=6 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:47,081 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=6 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:47,081 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=6 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=37
+2026-12-05 23:57:47,081 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=7 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:47,081 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=7 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:47,081 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=7 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:47,102 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=7 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:57:47,126 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=7 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:47,126 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=7 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:47,126 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=7 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=37
+2026-12-05 23:57:47,126 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=8 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:47,126 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=8 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:47,126 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=8 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:47,147 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=8 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:57:47,171 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=8 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:47,171 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=8 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:47,171 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=8 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=37
+2026-12-05 23:57:47,171 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=9 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:47,171 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=9 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:47,172 run=stop-and-wait_loss5_seed1 dev=A INFO event=DROP msg_id=9 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B reason=injected_loss loss=0.05 seed=1
+2026-12-05 23:57:47,673 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=9 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:47,674 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=9 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:47,674 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=9 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:47,695 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=9 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:57:47,719 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=9 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:47,719 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=9 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:47,719 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=9 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=37
+2026-12-05 23:57:47,720 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=10 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:47,720 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=10 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:47,720 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=10 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:47,741 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=10 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-05 23:57:47,763 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=10 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:47,763 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=10 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:47,764 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=10 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=38
+2026-12-05 23:57:47,764 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=11 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:47,764 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=11 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:47,764 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=11 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:47,785 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=11 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-05 23:57:47,807 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=11 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:47,807 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=11 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:47,807 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=11 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=38
+2026-12-05 23:57:47,807 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=12 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:47,807 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=12 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:47,808 run=stop-and-wait_loss5_seed1 dev=A INFO event=DROP msg_id=12 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B reason=injected_loss loss=0.05 seed=1
+2026-12-05 23:57:48,310 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=12 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:48,310 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=12 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:48,310 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=12 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:48,332 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=12 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-05 23:57:48,356 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=12 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:48,356 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=12 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:48,356 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=12 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=38
+2026-12-05 23:57:48,357 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=13 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:48,357 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=13 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:48,357 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=13 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:48,378 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=13 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-05 23:57:48,401 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=13 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:48,402 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=13 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:48,402 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=13 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=38
+2026-12-05 23:57:48,403 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=14 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:48,403 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=14 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:48,403 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=14 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:48,424 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=14 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-05 23:57:48,448 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=14 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:48,448 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=14 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:48,448 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=14 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=38
+2026-12-05 23:57:48,449 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=15 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:48,449 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=15 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:48,449 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=15 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:48,470 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=15 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-05 23:57:48,493 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=15 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:48,493 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=15 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:48,494 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=15 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=38
+2026-12-05 23:57:48,494 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=16 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:48,494 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=16 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:48,494 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=16 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:48,516 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=16 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-05 23:57:48,538 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=16 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:48,538 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=16 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:48,538 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=16 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=38
+2026-12-05 23:57:48,538 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=17 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:48,538 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=17 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:48,538 run=stop-and-wait_loss5_seed1 dev=A INFO event=DROP msg_id=17 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B reason=injected_loss loss=0.05 seed=1
+2026-12-05 23:57:49,041 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=17 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:49,041 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=17 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:49,041 run=stop-and-wait_loss5_seed1 dev=A INFO event=DROP msg_id=17 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B reason=injected_loss loss=0.05 seed=1
+2026-12-05 23:57:49,543 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=17 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:49,544 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=17 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:49,544 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=17 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:49,565 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=17 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-05 23:57:49,588 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=17 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:49,589 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=17 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:49,589 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=17 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=38
+2026-12-05 23:57:49,589 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=18 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:49,589 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=18 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:49,589 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=18 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:49,611 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=18 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-05 23:57:49,634 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=18 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:49,634 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=18 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:49,634 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=18 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=38
+2026-12-05 23:57:49,635 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=19 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:57:49,635 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=19 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:57:49,635 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_DELAYED msg_id=19 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 link=A->B delayed_ms=20.0
+2026-12-05 23:57:49,656 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND_FLUSH msg_id=19 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=45
+2026-12-05 23:57:49,679 run=stop-and-wait_loss5_seed1 dev=A INFO event=RECV msg_id=19 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=14 from=B
+2026-12-05 23:57:49,679 run=stop-and-wait_loss5_seed1 dev=A INFO event=FORWARD msg_id=19 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 hop_in=14
+2026-12-05 23:57:49,679 run=stop-and-wait_loss5_seed1 dev=A INFO event=SEND msg_id=19 type=RACK src=10.0.0.2 dst=10.0.0.1 next_hop=H1 hop=13 len=38

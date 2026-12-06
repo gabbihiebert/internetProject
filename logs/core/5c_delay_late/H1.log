@@ -1,0 +1,11 @@
+2026-12-06 10:38:31,509 run=5c_delay_late dev=H1 INFO started kind=host vaddr=10.0.0.1 endpoint=('127.0.0.1', 5001) seed=None
+2026-12-06 10:38:31,509 run=5c_delay_late dev=H1 INFO event=SEND msg_id=796575111 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:38:31,911 run=5c_delay_late dev=H1 INFO event=TIMEOUT msg_id=796575111 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=- reason=no_echo
+2026-12-06 10:38:32,115 run=5c_delay_late dev=H1 INFO event=LATE_ECHO msg_id=796575111 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=13 reason=after_timeout_or_duplicate
+2026-12-06 10:38:32,413 run=5c_delay_late dev=H1 INFO event=SEND msg_id=796575112 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:38:32,815 run=5c_delay_late dev=H1 INFO event=TIMEOUT msg_id=796575112 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=- reason=no_echo
+2026-12-06 10:38:33,020 run=5c_delay_late dev=H1 INFO event=LATE_ECHO msg_id=796575112 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=13 reason=after_timeout_or_duplicate
+2026-12-06 10:38:33,316 run=5c_delay_late dev=H1 INFO event=SEND msg_id=796575113 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=16 len=44
+2026-12-06 10:38:33,718 run=5c_delay_late dev=H1 INFO event=TIMEOUT msg_id=796575113 type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=A hop=- reason=no_echo
+2026-12-06 10:38:33,923 run=5c_delay_late dev=H1 INFO event=LATE_ECHO msg_id=796575113 type=ECHO src=10.0.0.2 dst=10.0.0.1 next_hop=- hop=13 reason=after_timeout_or_duplicate
+2026-12-06 10:38:34,220 run=5c_delay_late dev=H1 INFO event=SUMMARY msg_id=- type=PROBE src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=- sent=3 received=0 lost=3 timeouts=3 success_rate=0.000 avg_rtt_ms=0.0

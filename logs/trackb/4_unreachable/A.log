@@ -1,0 +1,19 @@
+2026-12-05 23:56:47,512 run=4_unreachable dev=A INFO started kind=router vaddr=10.0.1.1 endpoint=('127.0.0.1', 5002) seed=1
+2026-12-05 23:56:48,535 run=4_unreachable dev=A INFO event=RECV msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:56:48,535 run=4_unreachable dev=A INFO event=FORWARD msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:56:48,535 run=4_unreachable dev=A INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:56:49,037 run=4_unreachable dev=A INFO event=RECV msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:56:49,038 run=4_unreachable dev=A INFO event=FORWARD msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:56:49,038 run=4_unreachable dev=A INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:56:49,539 run=4_unreachable dev=A INFO event=RECV msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:56:49,540 run=4_unreachable dev=A INFO event=FORWARD msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:56:49,540 run=4_unreachable dev=A INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:56:50,041 run=4_unreachable dev=A INFO event=RECV msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:56:50,042 run=4_unreachable dev=A INFO event=FORWARD msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:56:50,042 run=4_unreachable dev=A INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:56:50,544 run=4_unreachable dev=A INFO event=RECV msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:56:50,545 run=4_unreachable dev=A INFO event=FORWARD msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:56:50,545 run=4_unreachable dev=A INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43
+2026-12-05 23:56:51,047 run=4_unreachable dev=A INFO event=RECV msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=- hop=16 from=H1
+2026-12-05 23:56:51,047 run=4_unreachable dev=A INFO event=FORWARD msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 hop_in=16
+2026-12-05 23:56:51,047 run=4_unreachable dev=A INFO event=SEND msg_id=0 type=RDATA src=10.0.0.1 dst=10.0.0.2 next_hop=B hop=15 len=43

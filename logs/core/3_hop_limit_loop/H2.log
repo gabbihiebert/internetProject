@@ -1,0 +1,1 @@
+2026-12-06 10:37:59,903 run=3_hop_limit_loop dev=H2 INFO started kind=host vaddr=10.0.0.2 endpoint=('127.0.0.1', 5006) seed=None
