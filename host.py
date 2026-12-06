@@ -1,6 +1,7 @@
 # host.py - end host. Probe/echo (best-effort) OR reliable transfer via Gabbi's code.
 
 import argparse
+import logging
 import time
 
 import packet as P
@@ -36,6 +37,7 @@ def echo_responder(node):
 
 def run_probes(node, dst_vaddr: str, count: int, interval: float, timeout: float):
     # Send `count` probes, match each ECHO by msg_id/src/type, report finite timeouts.
+    # Each probe is sent ONCE (no resends). A missing echo is just counted as a timeout.
     table = RequestTable()
     msg_id_base = int(time.time()) % 1_000_000_000
     nh = node.cfg.forwarding_table(node.name).get(dst_vaddr)
@@ -44,34 +46,72 @@ def run_probes(node, dst_vaddr: str, count: int, interval: float, timeout: float
                              dst=dst_vaddr, extra="reason=no_route"))
         return
 
+    reported = set()  # probes I already logged as timed out (so I log each one once)
+    rtts = []         # round-trip times (ms) of the probes that got their echo in time
+
+    def check_reply(rpkt):
+        # I look at one packet that came back: is it the echo I am waiting for?
+        hit = table.accept(rpkt)
+        if hit is not None:
+            rtts.append(hit.rtt_ms)
+            node.log.info(fmt("ECHO_MATCH", msg_id=hit.msg_id, msg_type=MSG_ECHO,
+                              src=rpkt.src, dst=rpkt.dst, next_hop="-",
+                              hop=rpkt.hop_limit,
+                              extra=f"rtt_ms={hit.rtt_ms:.1f}"))
+        elif rpkt.msg_id in table._by_id:
+            # an echo for one of my probes, but it came after the timeout (or twice)
+            node.log.info(fmt("LATE_ECHO", msg_id=rpkt.msg_id, msg_type=rpkt.msg_type,
+                              src=rpkt.src, dst=rpkt.dst, hop=rpkt.hop_limit,
+                              extra="reason=after_timeout_or_duplicate"))
+
+    def report_timeouts():
+        # I log each probe that ran out of time, one time only
+        for r in table.expired():
+            if r.msg_id not in reported:
+                reported.add(r.msg_id)
+                node.log.info(fmt("TIMEOUT", msg_id=r.msg_id, msg_type=MSG_PROBE,
+                                  src=node.vaddr, dst=r.dst, next_hop=nh, hop="-",
+                                  extra="reason=no_echo"))
+
     for i in range(count):
         msg_id = msg_id_base + i
         req = table.register(msg_id, dst_vaddr, MSG_ECHO, timeout)
         pkt = P.Packet(node.vaddr, dst_vaddr, 16, MSG_PROBE, msg_id, f"probe-{i}".encode())
         node.send_packet(nh, pkt, msg_id=msg_id)
 
+        # wait for this probe's echo, but never longer than the timeout
         while not req.done and not req.expired(time.monotonic()):
             got = node.recv_packet(timeout=min(0.05, max(0.0, req.deadline - time.monotonic())))
-            if got is None:
-                continue
-            _, rpkt = got
-            hit = table.accept(rpkt)
-            if hit is not None:
-                node.log.info(fmt("ECHO_MATCH", msg_id=hit.msg_id, msg_type=MSG_ECHO,
-                                  src=rpkt.src, dst=rpkt.dst, next_hop="-",
-                                  hop=rpkt.hop_limit,
-                                  extra=f"rtt_ms={hit.rtt_ms:.1f}"))
+            if got is not None:
+                check_reply(got[1])
 
-        for r in table.expired():
-            node.log.info(fmt("TIMEOUT", msg_id=r.msg_id, msg_type=MSG_PROBE,
-                              src=node.vaddr, dst=r.dst, next_hop=nh, hop="-",
-                              extra="reason=no_echo"))
+        report_timeouts()
 
-        time.sleep(interval)
+        # I keep listening until it is time for the next probe,
+        # so late echoes get logged and my delayed packets still go out
+        next_send = time.monotonic() + interval
+        while time.monotonic() < next_send:
+            got = node.recv_packet(timeout=min(0.05, max(0.001, next_send - time.monotonic())))
+            if got is not None:
+                check_reply(got[1])
 
+    node.flush_all()
     done = sum(1 for r in table._by_id.values() if r.done)
+    avg_rtt = sum(rtts) / len(rtts) if rtts else 0.0
     node.log.info(fmt("SUMMARY", msg_type=MSG_PROBE, src=node.vaddr, dst=dst_vaddr,
-                      extra=f"sent={count} received={done} lost={count-done}"))
+                      extra=f"sent={count} received={done} lost={count-done} "
+                            f"timeouts={count-done} success_rate={done/count:.3f} "
+                            f"avg_rtt_ms={avg_rtt:.1f}"))
+
+
+def show_reliable_logs(node):
+    # reliable.py writes its own log lines (send, ack, timeout, deliver, duplicate).
+    # I send them to the same place as this host's log, so they show up in the log too.
+    rlog = logging.getLogger("reliable")
+    rlog.setLevel(logging.INFO)
+    if not rlog.handlers:
+        for h in node.log.handlers:
+            rlog.addHandler(h)
 
 
 def run_reliable(node, dst_vaddr: str, count: int, min_gap: float = 0.02, ack_timeout: float = 0.5):
@@ -135,7 +175,7 @@ def main():
     ap.add_argument("--min-gap", type=float, default=0.02)
     ap.add_argument("--ack-timeout", type=float, default=0.5)
     ap.add_argument("--observe", type=float, default=5.0)
-    ap.add_argument("--drop-once", nargs="*", default=[])
+    ap.add_argument("--drop-once", action="append", default=[], help="drop one packet: TYPE:ID (like RDATA:3) or TYPE:* (repeatable)")
     args = ap.parse_args()
 
     node = open_node(args.config, args.name, seed=args.seed, drop_once=args.drop_once, port=args.port)

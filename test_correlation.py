@@ -28,7 +28,11 @@ class TestCorrelation(unittest.TestCase):
     def test_expiry(self):
         self.t.register(8, "10.0.0.2", "ECHO", timeout=-1.0)
         self.assertEqual([r.msg_id for r in self.t.expired()], [8])
-
+        
+    def test_reject_late_reply(self):
+        # an echo that comes back after the timeout is late, so it is not a success
+        self.t.register(9, "10.0.0.2", "ECHO", timeout=-1.0)
+        self.assertIsNone(self.t.accept(SimpleNamespace(msg_id=9, msg_type="ECHO", src="10.0.0.2")))
 
 if __name__ == "__main__":
     unittest.main()

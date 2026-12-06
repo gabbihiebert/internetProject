@@ -3,12 +3,14 @@
 
 import heapq
 import logging
+import os
 import random
 import socket
 import time
 
 import packet as P
 from config import load as load_config
+from logfields import fmt
 
 
 MAX_WIRE = 1200
@@ -25,13 +27,15 @@ class NetNode:
         self.run_id = run_id or time.strftime("%Y%m%d-%H%M%S")
         self._rng = random.Random(seed)
         self._seed = seed
-        self._drop_once = set()
-        
+
+        # my forced drops for tests. "TYPE:ID" (like RDATA:3) drops that packet ONE time.
+        # "TYPE:*" (like PROBE:*) drops the first packet of that type, whatever its id.
+        self.drop_once = set()
         for spec in (drop_once or []):
-            t, sep, i = spec.partition(":")
-            if not sep or not t:
-                raise ValueError(f"bad --drop-once spec '{spec}' (want TYPE:ID)")
-            self._drop_once.add((t, i))
+            kind, sep, num = spec.partition(":")
+            if not sep or not kind or not num:
+                raise ValueError(f"bad --drop-once spec '{spec}' (want TYPE:ID or TYPE:*)")
+            self.drop_once.add((kind, num))
 
         d = cfg.device(name)
         self.vaddr = d["virtual_addr"]
@@ -44,7 +48,6 @@ class NetNode:
 
         self._delayed = []
         self._seq = 0
-        self.drop_once = set()
 
         self.log = logging.getLogger(name)
         self.log.setLevel(logging.INFO)
@@ -71,31 +74,35 @@ class NetNode:
             self.log.error(f"REFUSE oversized send len={len(raw)} > {MAX_WIRE}")
             return False
 
-        key = (pkt.msg_type, pkt.msg_id)
-        if key in self.drop_once:
-            self.drop_once.remove(key)
-            self.log.info(f"DROP forced once link={self.name}->{neighbor} "
-                          f"msg_id={pkt.msg_id} type={pkt.msg_type}")
+        # forced drop (for my tests): if this packet is on my drop list, lose it one time
+        forced = None
+        if (pkt.msg_type, str(pkt.msg_id)) in self.drop_once:
+            forced = (pkt.msg_type, str(pkt.msg_id))
+        elif (pkt.msg_type, "*") in self.drop_once:
+            forced = (pkt.msg_type, "*")
+
+        if forced:
+            self.drop_once.remove(forced)
+            self.log.info(fmt("DROP", msg_id=pkt.msg_id, msg_type=pkt.msg_type, src=pkt.src, dst=pkt.dst, next_hop=neighbor, hop=pkt.hop_limit, link=f"{self.name}->{neighbor}", extra="reason=drop_once"))
             return True
 
         cond = self.cfg.link_condition(self.name, neighbor)
 
+        # random loss on this link (my seed makes it repeatable)
         if cond["loss"] > 0 and self._rng.random() < cond["loss"]:
-            self.log.info(f"DROP injected loss link={self.name}->{neighbor} "
-                          f"seed={self._seed} msg_id={pkt.msg_id} type={pkt.msg_type}")
+            self.log.info(fmt("DROP", msg_id=pkt.msg_id, msg_type=pkt.msg_type, src=pkt.src, dst=pkt.dst, next_hop=neighbor, hop=pkt.hop_limit, link=f"{self.name}->{neighbor}", extra=f"reason=injected_loss loss={cond['loss']} seed={self._seed}"))
             return True
 
         if cond["delay_ms"] > 0:
+            # added delay: I put the packet in a waiting line and send it when its time comes
             deliver_at = time.monotonic() + cond["delay_ms"] / 1000.0
             self._seq += 1
-            heapq.heappush(self._delayed, (deliver_at, self._seq, neighbor, raw))
-            self.log.info(f"SEND(delayed {cond['delay_ms']}ms) -> {neighbor} "
-                          f"msg_id={pkt.msg_id} type={pkt.msg_type}")
+            heapq.heappush(self._delayed, (deliver_at, self._seq, neighbor, raw, pkt))
+            self.log.info(fmt("SEND_DELAYED", msg_id=pkt.msg_id, msg_type=pkt.msg_type, src=pkt.src, dst=pkt.dst, next_hop=neighbor, hop=pkt.hop_limit, link=f"{self.name}->{neighbor}", extra=f"delayed_ms={cond['delay_ms']}"))
 
         else:
             self.sock.sendto(raw, self.cfg.endpoint(neighbor))
-            self.log.info(f"SEND -> {neighbor} msg_id={pkt.msg_id} "
-                          f"type={pkt.msg_type} len={len(raw)}")
+            self.log.info(fmt("SEND", msg_id=pkt.msg_id, msg_type=pkt.msg_type, src=pkt.src, dst=pkt.dst, next_hop=neighbor, hop=pkt.hop_limit, extra=f"len={len(raw)}"))
 
         return True
 
@@ -104,24 +111,38 @@ class NetNode:
         now = time.monotonic()
 
         while self._delayed and self._delayed[0][0] <= now:
-            _, _, neighbor, raw = heapq.heappop(self._delayed)
+            _, _, neighbor, raw, pkt = heapq.heappop(self._delayed)
 
             try:
                 self.sock.sendto(raw, self.cfg.endpoint(neighbor))
-                self.log.info(f"SEND(flush) -> {neighbor} len={len(raw)}")
+                self.log.info(fmt("SEND_FLUSH", msg_id=pkt.msg_id, msg_type=pkt.msg_type, src=pkt.src, dst=pkt.dst, next_hop=neighbor, hop=pkt.hop_limit, extra=f"len={len(raw)}"))
 
             except OSError as e:
                 self.log.error(f"flush send to {neighbor} failed: {e}")
+    
+    def flush_all(self):
+        # before I quit, I wait until every delayed packet has really been sent
+        while self._delayed:
+            self._drain_delayed()
+            time.sleep(0.005)
 
     def recv_packet(self, timeout: float = 0.1):
         # Poll for one valid packet from a configured neighbor; return (src_name, Packet) or None.
         self._drain_delayed()
+
+        # I never sleep past the time my next delayed packet is due,
+        # so delayed packets go out on time (not up to 0.1 s late)
+        if self._delayed:
+            time_left = self._delayed[0][0] - time.monotonic()
+            timeout = max(0.001, min(timeout, time_left))
+
         self.sock.settimeout(timeout)
 
         try:
             raw, addr = self.sock.recvfrom(MAX_WIRE + 100)
 
         except socket.timeout:
+            self._drain_delayed() # my wait may have ended because a delayed packet is due
             return None
 
         except OSError as e:
@@ -131,13 +152,13 @@ class NetNode:
         src_name = self.cfg.name_for_port(addr[1])
 
         if src_name is None or src_name not in self.cfg.neighbors(self.name):
-            self.log.warning(f"DROP packet from non-neighbor endpoint {addr}")
+            self.log.warning(fmt("DROP", extra=f"reason=non_neighbor endpoint={addr[0]}:{addr[1]}"))
             return None
 
         pkt = P.decode(raw)
 
         if pkt is None:
-            self.log.warning(f"DROP malformed packet from {src_name}")
+            self.log.warning(fmt("DROP", next_hop="-", extra=f"reason=malformed_packet from={src_name} len={len(raw)}"))
             return None
 
         return src_name, pkt
@@ -164,7 +185,7 @@ class NetworkAdapter:
         nh = self._first_hop(dest_vaddr)
 
         if nh is None:
-            self.node.log.warning(f"NO ROUTE to {dest_vaddr} msg_id={msg_id}")
+            self.node.log.warning(fmt("DROP", msg_id=msg_id, msg_type=msg_type, src=self.node.vaddr, dst=dest_vaddr, extra="reason=no_route"))
             return
 
         self.node.send_packet(nh, pkt, msg_id=msg_id)
@@ -190,7 +211,7 @@ class NetworkAdapter:
             src_name, pkt = got
 
             if pkt.dst != self.node.vaddr:
-                self.node.log.warning(f"DROP wrong-dest dst={pkt.dst} (I am {self.node.vaddr})")
+                self.node.log.warning(fmt("DROP", msg_id=pkt.msg_id, msg_type=pkt.msg_type, src=pkt.src, dst=pkt.dst, hop=pkt.hop_limit, extra="reason=wrong_dest"))
                 continue
 
             self._inbox.append(pkt)
@@ -199,6 +220,8 @@ class NetworkAdapter:
 def open_node(config_path: str, name: str, run_id: str = None,
               seed: int = None, drop_once=None, port=None) -> NetNode:
     cfg = load_config(config_path)
+    # if my test scripts set RUN_ID, all 6 processes share one run id in their logs
+    run_id = run_id or os.environ.get("RUN_ID")
     if port is not None:
         cfg._devices[name]["udp_port"] = port
     return NetNode(cfg, name, run_id=run_id, seed=seed, drop_once=drop_once)
